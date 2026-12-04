@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lụa Aesthetic &amp; Wellness Clinic — Mẫu Website Spa Cao Cấp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#f9f7f3;--surface:#ffffff;--ink:#132a22;--muted:#526960;--forest:#0f382c;--gold:#c6a057;--border:rgba(19,42,34,.09)}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+      button,a{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      nav{position:sticky;top:0;z-index:20;background:rgba(249,247,243,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 20px}
+      .nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;letter-spacing:.03em;color:var(--forest)}
+      .brand span{color:var(--gold)}
+      .nav-cta{background:var(--forest);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:700;cursor:pointer}
+      .hero{background:linear-gradient(135deg,#0c2c22 0%,#154335 55%,#1d5947 100%);color:#f7f4ee;padding:56px 20px 52px}
+      .hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+      @media(max-width:760px){.hero-in{grid-template-columns:1fr}}
+      .eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e7c986;margin-bottom:14px}
+      .hero h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin-bottom:14px}
+      .hero p{color:rgba(247,244,238,.82);font-size:.98rem;margin-bottom:24px;max-width:540px}
+      .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+      .btn-gold{background:var(--gold);color:#10251e;border:none;border-radius:999px;padding:12px 24px;font-weight:800;font-size:.9rem;cursor:pointer}
+      .btn-line{background:transparent;color:#f7f4ee;border:1px solid rgba(247,244,238,.35);border-radius:999px;padding:12px 22px;font-weight:600;font-size:.9rem;cursor:pointer}
+      .hero-panel{background:rgba(255,255,255,.07);border:1px solid rgba(231,201,134,.25);border-radius:20px;padding:24px;display:grid;gap:14px}
+      .hp-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px;font-size:.88rem}
+      .hp-row:last-child{border:none;padding:0}
+      .hp-row b{color:#e7c986;font-size:1.05rem}
+      .wrap{max-width:1080px;margin:0 auto;padding:44px 20px}
+      .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+      .sec-head h2{font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--ink)}
+      .sec-head p{color:var(--muted);font-size:.9rem}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap}
+      .tab{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;font-size:.84rem;cursor:pointer}
+      .tab.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:44px}
+      .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .16s ease,border-color .16s ease}
+      .card:hover{transform:translateY(-2px);border-color:rgba(198,160,87,.55)}
+      .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+      .card h3{font-size:1.08rem;font-weight:800;color:var(--ink)}
+      .card p{font-size:.86rem;color:var(--muted);flex:1}
+      .c-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);margin-top:6px}
+      .price{font-weight:800;font-size:1.12rem;color:var(--forest)}
+      .pick{background:var(--bg);color:var(--forest);border:1px solid rgba(15,56,44,.2);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer}
+      .pick:hover{background:var(--forest);color:#fff}
+      .booking{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:30px;box-shadow:0 12px 32px rgba(15,56,44,.06)}
+      .booking h2{font-family:'Playfair Display',serif;font-size:1.65rem;margin-bottom:6px}
+      .booking > p{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+      .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+      .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+      .field input,.field select{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:12px;font:inherit;font-size:.9rem;background:var(--bg);color:var(--ink)}
+      .submit-row{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:6px}
+      .confirm{margin-top:14px;padding:14px 16px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-weight:600;font-size:.9rem;display:none}
+      .confirm.show{display:block}
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-in">
+        <div class="brand">LỤA <span>CLINIC</span></div>
+        <button class="nav-cta" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Đặt lịch hẹn</button>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="hero-in">
+        <div>
+          <span class="eyebrow">Aesthetic &amp; Botanical Wellness · Quận 1 &amp; Quận 3</span>
+          <h1>Phục hồi làn da chuẩn y khoa trong không gian an yên</h1>
+          <p>Kết hợp phác đồ chăm sóc da chuyên sâu cùng thảo dược thiên nhiên. Bảng giá công khai, không chèo kéo, đặt lịch chọn đúng chuyên viên bạn tin tưởng.</p>
+          <div class="hero-btns">
+            <button class="btn-gold" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Đặt lịch giữ ưu đãi 30%</button>
+            <button class="btn-line" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Xem bảng giá liệu trình</button>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hp-row"><span>Đánh giá Google Maps</span><b>4.9 / 5.0</b></div>
+          <div class="hp-row"><span>Liệu trình hoàn thiện</span><b>12.400+ lượt</b></div>
+          <div class="hp-row"><span>Giờ mở cửa mỗi ngày</span><b>08:30 – 21:00</b></div>
+          <div class="hp-row"><span>Tư vấn soi da miễn phí</span><b>Có sẵn</b></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap" id="menu">
+      <div class="sec-head">
+        <div>
+          <h2>Danh mục liệu trình nổi bật</h2>
+          <p>Chọn nhóm dịch vụ để lọc nhanh và bấm «Chọn liệu trình» để tự điền vào phiếu hẹn.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab on" onclick="filt('all',this)">Tất cả</button>
+          <button class="tab" onclick="filt('skin',this)">Chăm sóc da</button>
+          <button class="tab" onclick="filt('herbal',this)">Dưỡng sinh</button>
+          <button class="tab" onclick="filt('body',this)">Trị liệu Body</button>
+        </div>
+      </div>
+      <div class="grid" id="svc-grid"></div>
+
+      <section class="booking" id="book">
+        <h2>Đặt lịch hẹn trực tuyến</h2>
+        <p>Giữ suất riêng không phải chờ đợi — nhận ngay voucher giảm 30% cho buổi trải nghiệm đầu tiên.</p>
+        <form class="form" id="bk-form">
+          <div class="field"><label>Họ và tên</label><input id="bk-name" required placeholder="Nguyễn Minh Anh" /></div>
+          <div class="field"><label>Số điện thoại / Zalo</label><input id="bk-phone" required placeholder="090x xxx xxx" /></div>
+          <div class="field"><label>Liệu trình mong muốn</label><select id="bk-svc"></select></div>
+          <div class="field"><label>Chọn chuyên viên</label><select id="bk-ktv"><option>KTV Minh Thư (Chuyên da nhạy cảm)</option><option>KTV Bảo Ngọc (Trị liệu cổ vai gáy)</option><option>Sắp xếp chuyên viên trống sớm nhất</option></select></div>
+          <div class="field"><label>Ngày hẹn</label><input id="bk-date" type="date" required /></div>
+          <div class="field"><label>Khung giờ</label><select id="bk-time"><option>09:30 Sáng</option><option>14:00 Chiều</option><option>17:30 Chiều tối</option><option>19:30 Tối</option></select></div>
+          <div class="submit-row">
+            <span style="font-size:.82rem;color:var(--muted)">Không cần đặt cọc trước · Hỗ trợ đổi lịch miễn phí trước 2 giờ.</span>
+            <button class="nav-cta" style="padding:12px 26px;font-size:.92rem" type="submit">Xác nhận đặt lịch</button>
+          </div>
+        </form>
+        <div class="confirm" id="bk-ok"></div>
+      </section>
+    </div>
+
+    <script>
+      var SERVICES = [
+        { c: "skin", tag: "75 phút · Chuẩn Clinic", n: "Phục Hồi Da Chuyên Sâu B5", d: "Làm sạch sâu, điện di lạnh tinh chất B5 và đắp mặt nạ tảo biển làm dịu da nhạy cảm.", p: "490.000₫" },
+        { c: "skin", tag: "90 phút · Công nghệ mới", n: "Căng Bóng Trẻ Hóa Collagen", d: "Cung cấp dưỡng chất đa tầng kết hợp ánh sáng sinh học giúp da sáng đều màu tức thì.", p: "790.000₫" },
+        { c: "herbal", tag: "60 phút · Thảo mộc tươi", n: "Gội Đầu Dưỡng Sinh Bồ Kết", d: "Nước thảo dược nấu tươi mỗi sáng kèm bấm huyệt thư giãn vùng đầu, cổ, vai gáy.", p: "249.000₫" },
+        { c: "body", tag: "90 phút · Thư giãn sâu", n: "Trị Liệu Cổ Vai Gáy Đá Nóng", d: "Giải phóng điểm căng cơ cho dân văn phòng với tinh dầu gừng ấm và đá núi lửa.", p: "550.000₫" }
+      ];
+      var sel = document.getElementById("bk-svc");
+      SERVICES.forEach(function (s) {
+        var o = document.createElement("option");
+        o.textContent = s.n + " — " + s.p;
+        sel.appendChild(o);
+      });
+      function render(cat) {
+        var h = "";
+        SERVICES.forEach(function (s) {
+          if (cat !== "all" && s.c !== cat) return;
+          h += '<article class="card"><span class="tag">' + s.tag + '</span><h3>' + s.n + '</h3><p>' + s.d + '</p><div class="c-foot"><span class="price">' + s.p + '</span><button class="pick" type="button" data-v="' + s.n + ' — ' + s.p + '">Chọn liệu trình</button></div></article>';
+        });
+        document.getElementById("svc-grid").innerHTML = h;
+        document.querySelectorAll(".pick").forEach(function (b) {
+          b.addEventListener("click", function () {
+            sel.value = b.getAttribute("data-v");
+            document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+      function filt(c, b) {
+        document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("on"); });
+        b.classList.add("on");
+        render(c);
+      }
+      document.getElementById("bk-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var box = document.getElementById("bk-ok");
+        box.textContent = "Đã ghi nhận lịch hẹn cho " + document.getElementById("bk-name").value + " — Dịch vụ: " + sel.value + " (" + document.getElementById("bk-time").value + "). Lễ tân Lụa Clinic sẽ xác nhận qua Zalo trong 5 phút.";
+        box.classList.add("show");
+      });
+      render("all");
+    </script>
+  </body>
+</html>

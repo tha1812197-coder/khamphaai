@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aura Living — Mẫu Website Showroom &amp; Bán Hàng Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#faf9f7;--surface:#ffffff;--ink:#18181b;--muted:#71717a;--accent:#c2410c;--border:rgba(24,24,27,.09)}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+      button{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      nav{position:sticky;top:0;z-index:15;background:rgba(250,249,247,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 20px}
+      .nav-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+      .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;letter-spacing:.05em}
+      .bag-btn{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.84rem;cursor:pointer}
+      .banner{background:linear-gradient(135deg,#fff3eb 0%,#fde7d9 100%);border-bottom:1px solid var(--border);padding:38px 20px;text-align:center}
+      .banner h1{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,3.6vw,2.5rem);margin-bottom:8px}
+      .banner p{color:#6b4433;font-size:.94rem}
+      .banner code{background:#fff;color:var(--accent);padding:2px 8px;border-radius:6px;font-weight:800}
+      .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+      .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+      .cats{display:flex;gap:8px;flex-wrap:wrap}
+      .cat{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;font-size:.84rem;cursor:pointer}
+      .cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+      select{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;font-size:.84rem}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+      .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+      .art{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#f6f3ee,#ece5db);padding:16px;text-align:center}
+      .art span{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8c745c;margin-bottom:4px}
+      .art strong{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--ink)}
+      .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+      .body h3{font-size:.98rem;font-weight:700}
+      .body .p{font-weight:800;color:var(--accent);font-size:1.08rem}
+      .body button{margin-top:auto;padding:10px;border:none;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:.84rem;cursor:pointer}
+      .body button:hover{background:var(--accent)}
+      .drawer{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;justify-content:flex-end;z-index:30}
+      .drawer.on{display:flex}
+      .panel{background:#fff;width:370px;max-width:94vw;height:100%;padding:22px;display:flex;flex-direction:column;gap:12px}
+      .c-items{flex:1;overflow:auto;display:grid;gap:8px;align-content:start}
+      .ci{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);padding:10px 12px;border-radius:12px;font-size:.86rem}
+      .vrow{display:flex;gap:6px}
+      .vrow input{flex:1;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:.86rem}
+      .vrow button{padding:9px 14px;border:none;background:var(--ink);color:#fff;border-radius:9px;font-weight:700;cursor:pointer;font-size:.84rem}
+      .checkout{width:100%;padding:12px;border:none;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:.92rem;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-in">
+        <div class="brand">AURA LIVING</div>
+        <button class="bag-btn" type="button" onclick="toggleCart()">Giỏ hàng (<span id="cc">0</span>)</button>
+      </div>
+    </nav>
+    <section class="banner">
+      <h1>Không Gian Sống &amp; Chăm Sóc Cá Nhân Tối Giản</h1>
+      <p>Miễn phí giao hàng đơn từ 500.000₫ · Nhập thử mã <code>GIAM10</code> trong giỏ hàng để giảm ngay 10%</p>
+    </section>
+    <div class="wrap">
+      <div class="bar">
+        <div class="cats">
+          <button class="cat on" onclick="setCat('all',this)">Tất cả</button>
+          <button class="cat" onclick="setCat('skin',this)">Chăm sóc da</button>
+          <button class="cat" onclick="setCat('home',this)">Gia dụng &amp; Decor</button>
+        </div>
+        <select id="sort" onchange="render()">
+          <option value="def">Sắp xếp: Nổi bật</option>
+          <option value="asc">Giá: Thấp đến cao</option>
+          <option value="desc">Giá: Cao đến thấp</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3>Giỏ hàng của bạn</h3>
+          <button type="button" onclick="toggleCart()" style="border:none;background:#f4f4f5;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+        </div>
+        <div class="c-items" id="c-items"></div>
+        <div class="vrow"><input id="vc" placeholder="Nhập mã GIAM10" /><button type="button" onclick="applyV()">Áp mã</button></div>
+        <div id="vmsg" style="font-size:.8rem;color:#15803d;font-weight:700"></div>
+        <div style="border-top:1px dashed var(--border);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-bottom:10px">
+            <span>Tổng thanh toán</span><span id="c-tot" style="color:var(--accent)">0₫</span>
+          </div>
+          <button class="checkout" type="button" onclick="checkout()">Chốt đơn ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var ITEMS = [
+        { id: 0, c: "skin", k: "SKINCARE", n: "Serum Phục Hồi B5 30ml", p: 490000 },
+        { id: 1, c: "skin", k: "CLEANSER", n: "Sữa Rửa Mặt Tạo Bọt Dịu Nhẹ", p: 240000 },
+        { id: 2, c: "skin", k: "SUN CARE", n: "Kem Chống Nắng Phổ Rộng SPF50+", p: 340000 },
+        { id: 3, c: "home", k: "COFFEE BAR", n: "Máy Pha Cà Phê Espresso Mini", p: 1490000 },
+        { id: 4, c: "home", k: "AROMA", n: "Nến Thơm Tinh Dầu Gỗ Tuyết Tùng", p: 290000 },
+        { id: 5, c: "home", k: "KITCHEN", n: "Ấm Rót Cổ Ngỗng Nhiệt Kế", p: 680000 }
+      ];
+      var cat = "all", cart = [], disc = 0;
+      function setCat(c, b) {
+        cat = c;
+        document.querySelectorAll(".cat").forEach(function (e) { e.classList.remove("on"); });
+        b.classList.add("on");
+        render();
+      }
+      function render() {
+        var list = ITEMS.filter(function (x) { return cat === "all" || x.c === cat; });
+        var mode = document.getElementById("sort").value;
+        if (mode === "asc") list.sort(function (a, b) { return a.p - b.p; });
+        if (mode === "desc") list.sort(function (a, b) { return b.p - a.p; });
+        var h = "";
+        list.forEach(function (x) {
+          h += '<article class="card"><div class="art"><span>' + x.k + '</span><strong>' + x.n + '</strong></div><div class="body"><h3>' + x.n + '</h3><div class="p">' + x.p.toLocaleString("vi-VN") + '₫</div><button type="button" onclick="add(' + x.id + ')">+ Thêm vào giỏ</button></div></article>';
+        });
+        document.getElementById("grid").innerHTML = h;
+      }
+      function add(id) {
+        var item = ITEMS.find(function (x) { return x.id === id; });
+        if (item) { cart.push(item); drawCart(); }
+      }
+      function applyV() {
+        if (document.getElementById("vc").value.trim().toUpperCase() === "GIAM10") {
+          disc = 0.1;
+          document.getElementById("vmsg").textContent = "Đã áp mã GIAM10 — Giảm 10% tổng đơn!";
+        } else {
+          document.getElementById("vmsg").textContent = "Mã chưa hợp lệ (hãy thử nhập GIAM10).";
+        }
+        drawCart();
+      }
+      function drawCart() {
+        document.getElementById("cc").textContent = cart.length;
+        var s = 0, h = "";
+        cart.forEach(function (x, i) {
+          s += x.p;
+          h += '<div class="ci"><div><b>' + x.n + '</b><div style="color:var(--accent);font-weight:700">' + x.p.toLocaleString("vi-VN") + '₫</div></div><button type="button" style="border:none;background:none;color:#dc2626;font-weight:700;cursor:pointer" onclick="cart.splice(' + i + ',1);drawCart()">Xóa</button></div>';
+        });
+        var fin = Math.round(s * (1 - disc));
+        document.getElementById("c-items").innerHTML = h || '<p style="color:var(--muted);text-align:center;padding:30px 0">Giỏ hàng đang trống.</p>';
+        document.getElementById("c-tot").textContent = fin.toLocaleString("vi-VN") + "₫";
+      }
+      function toggleCart() { document.getElementById("drawer").classList.toggle("on"); }
+      function checkout() {
+        if (!cart.length) { alert("Giỏ hàng đang trống!"); return; }
+        alert("Đặt hàng thành công! Thông tin đơn hàng đã được gửi về bộ phận chốt đơn.");
+        cart = []; disc = 0; drawCart(); toggleCart();
+      }
+      render(); drawCart();
+    </script>
+  </body>
+</html>

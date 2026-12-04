@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bếp Việt Signature — Mẫu Website Nhà Hàng &amp; Menu QR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#faf6f0;--surface:#ffffff;--ink:#23160f;--muted:#6d5446;--accent:#b45309;--dark:#1c110b;--border:rgba(35,22,15,.1)}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.58;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+      button{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      header{background:linear-gradient(135deg,#1a0f09 0%,#3a1f12 60%,#572d18 100%);color:#fff8f0;padding:42px 20px}
+      .h-in{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+      .eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fdba74;margin-bottom:8px;display:block}
+      header h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin-bottom:8px}
+      header p{color:rgba(255,248,240,.82);font-size:.95rem;max-width:520px}
+      .table-pill{background:rgba(255,255,255,.1);border:1px solid rgba(253,186,116,.4);border-radius:16px;padding:14px 18px;font-size:.85rem}
+      .table-pill b{display:block;font-size:1.05rem;color:#fdba74}
+      .wrap{max-width:1040px;margin:0 auto;padding:32px 20px}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+      .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;font-size:.86rem;cursor:pointer}
+      .tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:36px}
+      .dish{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+      .d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+      .d-cat{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+      .dish h3{font-size:1.05rem;font-weight:800}
+      .dish p{font-size:.86rem;color:var(--muted);flex:1}
+      .d-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)}
+      .price{font-weight:800;font-size:1.08rem;color:var(--ink)}
+      .qty-ctrl{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:3px}
+      .qty-ctrl button{width:30px;height:30px;border-radius:50%;border:none;background:var(--dark);color:#fff;font-weight:800;cursor:pointer;font-size:1rem;line-height:1}
+      .qty-ctrl span{min-width:20px;text-align:center;font-weight:700;font-size:.88rem}
+      .book{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px}
+      .book h2{font-family:'Playfair Display',serif;font-size:1.55rem;margin-bottom:6px}
+      .book > p{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+      .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+      .fgrid input,.fgrid select{padding:11px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)}
+      .fgrid button{background:var(--accent);color:#fff;border:none;border-radius:10px;font-weight:700;padding:11px 16px;cursor:pointer}
+      .bar{position:fixed;left:16px;right:16px;bottom:14px;max-width:1008px;margin:0 auto;background:var(--dark);color:#fff;border-radius:16px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+      .bar .tot{color:#fdba74;font-weight:800;font-size:1.08rem}
+      .bar button{background:#f59e0b;color:#1c110b;border:none;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+      #msg{margin-top:12px;color:#15803d;font-weight:700;font-size:.9rem}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="h-in">
+        <div>
+          <span class="eyebrow">Signature Vietnamese Kitchen · Menu QR Tại Bàn</span>
+          <h1>Nhà Hàng Bếp Việt</h1>
+          <p>Ẩm thực Việt chuẩn vị gia đình &amp; tiếp khách doanh nghiệp. Quét mã chọn món trực tiếp, bếp nhận đơn tức thì không cần chờ gọi phục vụ.</p>
+        </div>
+        <div class="table-pill">
+          <b>Bàn số 08 · Khu Sân Vườn</b>
+          Mở cửa 10:00 – 22:30 · Có phòng VIP 10–30 khách
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="tabs">
+        <button class="tab on" onclick="setCat('all',this)">Tất cả thực đơn</button>
+        <button class="tab" onclick="setCat('mon',this)">Món chính</button>
+        <button class="tab" onclick="setCat('lau',this)">Lẩu đặc sản</button>
+        <button class="tab" onclick="setCat('uong',this)">Đồ uống</button>
+      </div>
+      <div class="grid" id="menu-grid"></div>
+
+      <section class="book">
+        <h2>Đặt bàn &amp; phòng VIP tiếp khách</h2>
+        <p>Giữ vị trí đẹp cho tiệc sinh nhật, liên hoan công ty — hỗ trợ trang trí cơ bản miễn phí.</p>
+        <form class="fgrid" onsubmit="event.preventDefault();document.getElementById('msg').textContent='Đã giữ bàn thành công! Quản lý Bếp Việt sẽ gọi xác nhận trong 5 phút.'">
+          <input required placeholder="Họ tên người đặt" />
+          <input required placeholder="Số điện thoại" />
+          <select><option>Bàn 4 khách</option><option>Bàn gia đình 8 khách</option><option>Phòng VIP 12 – 24 khách</option></select>
+          <input type="time" value="19:00" />
+          <button type="submit">Giữ bàn ngay</button>
+        </form>
+        <div id="msg"></div>
+      </section>
+    </div>
+
+    <div class="bar">
+      <div>Đang chọn: <b id="cnt">0 món</b> · Tạm tính: <span class="tot" id="tot">0₫</span></div>
+      <button type="button" onclick="sendKitchen()">Gửi order xuống bếp</button>
+    </div>
+
+    <script>
+      var DISHES = [
+        { id: 0, c: "mon", lbl: "Món đặc trưng", n: "Gà Đồi Nướng Mắc Khén", d: "Gà ta thả vườn nướng than hoa da giòn, ăn kèm xôi nếp nương và chẳm chéo.", p: 265000 },
+        { id: 1, c: "mon", lbl: "Hải sản tươi", n: "Tôm Sú Sốt Trứng Muối", d: "Tôm sú loại 1 áp chảo phủ sốt trứng muối béo nhẹ, dùng nóng cùng bánh mì bơ.", p: 295000 },
+        { id: 2, c: "lau", lbl: "Nồi 4 người", n: "Lẩu Riêu Cua Bắp Bò Hoa", d: "Nước dùng riêu cua đồng nguyên chất, bắp bò hoa Mỹ, sườn sụn và rau theo mùa.", p: 380000 },
+        { id: 3, c: "lau", lbl: "Đặc sản Tây Bắc", n: "Lẩu Cá Tầm Măng Chua", d: "Cá tầm tươi sống cắt lát dày, nước măng chua thanh dịu vị nghệ.", p: 440000 },
+        { id: 4, c: "uong", lbl: "Bình lớn", n: "Trà Thảo Mộc Sâm Dứa", d: "Pha mới mỗi ngày, ít đường, thanh mát cho cả bàn ăn.", p: 75000 },
+        { id: 5, c: "uong", lbl: "Tháp 2.5L", n: "Bia Tươi Thủ Công Ướp Lạnh", d: "Phục vụ nguyên tháp giữ nhiệt sâu tại bàn.", p: 210000 }
+      ];
+      var qty = {}, curCat = "all";
+      function render() {
+        var h = "";
+        DISHES.forEach(function (d) {
+          if (curCat !== "all" && d.c !== curCat) return;
+          var q = qty[d.id] || 0;
+          h += '<article class="dish"><div class="d-top"><div><span class="d-cat">' + d.lbl + '</span><h3>' + d.n + '</h3></div></div><p>' + d.d + '</p><div class="d-foot"><span class="price">' + d.p.toLocaleString("vi-VN") + '₫</span><div class="qty-ctrl"><button type="button" onclick="chg(' + d.id + ',-1)">−</button><span>' + q + '</span><button type="button" onclick="chg(' + d.id + ',1)">+</button></div></div></article>';
+        });
+        document.getElementById("menu-grid").innerHTML = h;
+      }
+      function setCat(c, b) {
+        curCat = c;
+        document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("on"); });
+        b.classList.add("on");
+        render();
+      }
+      function chg(id, delta) {
+        qty[id] = Math.max(0, (qty[id] || 0) + delta);
+        var count = 0, total = 0;
+        DISHES.forEach(function (d) { var q = qty[d.id] || 0; count += q; total += q * d.p; });
+        document.getElementById("cnt").textContent = count + " món";
+        document.getElementById("tot").textContent = total.toLocaleString("vi-VN") + "₫";
+        render();
+      }
+      function sendKitchen() {
+        var count = Object.keys(qty).reduce(function (a, k) { return a + (qty[k] || 0); }, 0);
+        if (!count) { alert("Hãy bấm dấu + chọn ít nhất 1 món để thử tính năng gọi món nhé!"); return; }
+        alert("Đã chuyển order gồm " + count + " món (Bàn số 08) thẳng xuống máy in bếp!");
+      }
+      render();
+    </script>
+  </body>
+</html>

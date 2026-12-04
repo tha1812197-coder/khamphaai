@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nam Việt Engineering — Mẫu Landing Page Doanh Nghiệp (500k)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#ffffff;--soft:#f8fafc;--navy:#0f172a;--ink:#0f172a;--muted:#475569;--accent:#d97706;--border:#e2e8f0}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+      button{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      header{background:linear-gradient(135deg,#091124 0%,#152445 62%,#1e3a6d 100%);color:#fff;padding:52px 20px}
+      .h-in{max-width:1020px;margin:0 auto}
+      .eyebrow{display:inline-block;background:rgba(217,119,6,.2);border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+      header h1{font-size:clamp(1.8rem,4vw,2.65rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:720px;margin-bottom:12px}
+      header p{color:#cbd5e1;max-width:620px;font-size:.98rem;margin-bottom:22px}
+      .cta{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:700;font-size:.92rem;cursor:pointer}
+      .wrap{max-width:1020px;margin:0 auto;padding:36px 20px 56px}
+      .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:34px}
+      .m{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+      .m b{display:block;font-size:1.6rem;font-weight:800;color:var(--navy)}
+      .m span{font-size:.82rem;color:var(--muted)}
+      h2{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:36px}
+      .card{background:var(--soft);border:1px solid var(--border);border-radius:16px;padding:20px}
+      .card span{font-size:.74rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+      .card h3{font-size:1.05rem;font-weight:800;margin:6px 0}
+      .card p{font-size:.88rem;color:var(--muted)}
+      .qbox{background:var(--navy);color:#fff;border-radius:20px;padding:28px}
+      .qbox h2{color:#fff;margin-bottom:6px}
+      .qbox p{color:#cbd5e1;font-size:.9rem;margin-bottom:18px}
+      .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      .f input{padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+      .f input::placeholder{color:#94a3b8}
+      .f button{grid-column:1/-1;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
+      #ok{margin-top:12px;color:#4ade80;font-weight:700;font-size:.9rem}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="h-in">
+        <span class="eyebrow">Hồ sơ năng lực doanh nghiệp · Gói tiết kiệm 500k</span>
+        <h1>Công Ty Cơ Điện &amp; Thi Công Nội Thất Nam Việt</h1>
+        <p>Thiết kế và thi công trọn gói văn phòng, showroom, nhà xưởng tại TP.HCM và các tỉnh phía Nam. Cam kết đúng tiến độ, báo giá bóc tách minh bạch từng hạng mục.</p>
+        <button class="cta" type="button" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Nhận khảo sát &amp; báo giá miễn phí</button>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="metrics">
+        <div class="m"><b>10+ Năm</b><span>Kinh nghiệm thi công</span></div>
+        <div class="m"><b>350+</b><span>Công trình hoàn thiện</span></div>
+        <div class="m"><b>24 Tháng</b><span>Bảo hành kết cấu &amp; điện</span></div>
+      </div>
+      <h2>Lĩnh vực triển khai chủ lực</h2>
+      <div class="grid">
+        <article class="card"><span>01 · Nội thất</span><h3>Thi công văn phòng &amp; Showroom</h3><p>Khảo sát mặt bằng miễn phí, lên phối cảnh 3D rõ ràng và dự toán chi tiết trước khi khởi công.</p></article>
+        <article class="card"><span>02 · Cơ điện M&amp;E</span><h3>Hệ thống điện lạnh &amp; PCCC</h3><p>Lắp đặt hệ thống điều hòa trung tâm, chiếu sáng chuẩn kỹ thuật và bảo trì định kỳ cho doanh nghiệp.</p></article>
+        <article class="card"><span>03 · Cải tạo</span><h3>Sửa chữa &amp; bàn giao nhanh</h3><p>Đội thợ chuyên trách thi công ngoài giờ hành chính, đảm bảo không gián đoạn hoạt động kinh doanh.</p></article>
+      </div>
+      <section class="qbox" id="quote">
+        <h2>Đăng ký khảo sát &amp; nhận báo giá trong 30 phút</h2>
+        <p>Để lại thông tin ngắn gọn — kỹ sư trưởng phụ trách khu vực sẽ liên hệ tư vấn trực tiếp.</p>
+        <form class="f" onsubmit="event.preventDefault();document.getElementById('ok').textContent='Đã tiếp nhận yêu cầu! Kỹ sư Nam Việt sẽ liên hệ khảo sát và gửi báo giá trong 30 phút.'">
+          <input required placeholder="Họ tên / Tên doanh nghiệp" />
+          <input required placeholder="Số điện thoại liên hệ" />
+          <input placeholder="Diện tích &amp; nhu cầu (VD: Showroom 85m²)" />
+          <button type="submit">Gửi yêu cầu báo giá</button>
+        </form>
+        <div id="ok"></div>
+      </section>
+    </div>
+  </body>
+</html>

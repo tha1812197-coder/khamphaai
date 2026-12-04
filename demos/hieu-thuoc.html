@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nhà Thuốc An Tâm GPP — Mẫu Website Hiệu Thuốc Chuyên Nghiệp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#f4f8fb;--surface:#ffffff;--ink:#0f2942;--muted:#526b84;--blue:#0284c7;--navy:#0c4a6e;--border:rgba(15,41,66,.1)}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.58;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+      button{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      header{background:linear-gradient(135deg,#082f49 0%,#0369a1 62%,#0284c7 100%);color:#fff;padding:34px 20px}
+      .h-in{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+      .badge-gpp{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:4px 12px;font-size:.76rem;font-weight:700;margin-bottom:10px}
+      header h1{font-size:clamp(1.65rem,3.6vw,2.35rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+      header p{opacity:.9;font-size:.93rem;max-width:560px}
+      .online-pill{background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;font-size:.84rem;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+      .online-pill b{display:block;color:#15803d;font-size:.9rem}
+      .wrap{max-width:1060px;margin:0 auto;padding:28px 20px}
+      .search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+      .search-row input{flex:1;min-width:220px;padding:12px 16px;border-radius:12px;border:1.5px solid #bae6fd;background:#fff;font:inherit;font-size:.93rem;color:var(--ink)}
+      .cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+      .cat{padding:8px 15px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--muted);font-weight:700;font-size:.84rem;cursor:pointer}
+      .cat.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-bottom:32px}
+      .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:7px}
+      .tag{display:inline-block;width:fit-content;font-size:.71rem;font-weight:700;padding:3px 9px;border-radius:999px}
+      .otc{background:#dcfce7;color:#166534}
+      .rx{background:#fee2e2;color:#991b1b}
+      .card h3{font-size:1rem;font-weight:800}
+      .card p{font-size:.84rem;color:var(--muted);flex:1}
+      .c-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)}
+      .pr{font-weight:800;font-size:1.06rem;color:var(--navy)}
+      .add{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.82rem;cursor:pointer}
+      .rxbox{background:var(--surface);border:1.5px solid #7dd3fc;border-radius:18px;padding:24px}
+      .rxbox h2{font-size:1.3rem;font-weight:800;color:var(--navy);margin-bottom:6px}
+      .rxbox > p{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+      .rxf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+      .rxf input,.rxf textarea{padding:11px 13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)}
+      .rxf textarea{grid-column:1/-1;min-height:76px}
+      .rxf button{grid-column:1/-1;padding:12px;border:none;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:.94rem;cursor:pointer}
+      .bar{position:fixed;left:16px;right:16px;bottom:14px;max-width:1020px;margin:0 auto;background:var(--navy);color:#fff;border-radius:16px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 14px 30px rgba(8,47,73,.32)}
+      .bar button{background:#38bdf8;color:#082f49;border:none;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+      #rxok{margin-top:12px;color:#15803d;font-weight:700;font-size:.9rem}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="h-in">
+        <div>
+          <span class="badge-gpp">✓ Đạt chuẩn GPP Bộ Y Tế · Hóa đơn đầy đủ</span>
+          <h1>Hệ Thống Nhà Thuốc An Tâm</h1>
+          <p>Tra cứu thuốc &amp; thực phẩm chức năng chính hãng, gửi đơn thuốc nhận báo giá và tư vấn đúng liều trực tiếp từ Dược sĩ Đại học.</p>
+        </div>
+        <div class="online-pill">
+          <b>● Dược sĩ đang trực tuyến</b>
+          Giao hàng hỏa tốc nội thành trong 2 giờ
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="search-row">
+        <input id="q" type="search" placeholder="Tìm theo tên thuốc hoặc triệu chứng (ví dụ: ho, tiêu hóa, vitamin, đau dạ dày...)" oninput="render()" />
+      </div>
+      <div class="cats">
+        <button class="cat on" onclick="setC('all',this)">Tất cả sản phẩm</button>
+        <button class="cat" onclick="setC('cam',this)">Cảm cúm · Hô hấp</button>
+        <button class="cat" onclick="setC('tieuhoa',this)">Tiêu hóa · Dạ dày</button>
+        <button class="cat" onclick="setC('vit',this)">Vitamin · Tăng đề kháng</button>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <section class="rxbox">
+        <h2>Gửi đơn thuốc hoặc triệu chứng cho Dược sĩ tư vấn</h2>
+        <p>Dược sĩ trực quầy sẽ kiểm tra tương tác thuốc, tư vấn đúng liều dùng và gửi báo giá chi tiết qua Zalo/điện thoại.</p>
+        <form class="rxf" onsubmit="event.preventDefault();document.getElementById('rxok').textContent='Đã gửi thông tin tới Dược sĩ trực quầy! Nhà thuốc sẽ liên hệ tư vấn và báo giá trong 5 phút.'">
+          <input required placeholder="Họ tên của bạn" />
+          <input required placeholder="Số điện thoại / Zalo" />
+          <textarea required placeholder="Nhập tên thuốc trên toa hoặc triệu chứng hiện tại (tuổi, thời gian bị triệu chứng)..."></textarea>
+          <button type="submit">Gửi Dược sĩ tư vấn miễn phí</button>
+        </form>
+        <div id="rxok"></div>
+      </section>
+    </div>
+
+    <div class="bar">
+      <div>Giỏ hàng: <b id="cc">0 sản phẩm</b> · Tạm tính: <b id="ct" style="color:#7dd3fc">0₫</b></div>
+      <button type="button" onclick="checkout()">Đặt giao nhanh 2 giờ</button>
+    </div>
+
+    <script>
+      var DRUGS = [
+        { c: "cam", rx: false, n: "Siro Ho Thảo Dược Prospan 100ml", d: "Hỗ trợ giảm ho, long đờm dịu nhẹ, phù hợp cho cả trẻ em và người lớn.", p: 82000 },
+        { c: "cam", rx: false, n: "Viên Sủi Hạ Sốt Efferalgan 500mg", d: "Hỗ trợ giảm đau, hạ sốt nhanh dạng viên sủi hương cam dễ uống.", p: 48000 },
+        { c: "tieuhoa", rx: false, n: "Men Vi Sinh Enterogermina (20 ống)", d: "Bổ sung lợi khuẩn đường ruột giúp cân bằng hệ vi sinh tiêu hóa.", p: 165000 },
+        { c: "tieuhoa", rx: true, n: "Hỗn Dịch Bảo Vệ Dạ Dày Gaviscon", d: "Giảm triệu chứng trào ngược, ợ nóng. Khuyến nghị trao đổi với dược sĩ về liều dùng.", p: 142000 },
+        { c: "vit", rx: false, n: "Vitamin C + Kẽm Tăng Đề Kháng", d: "Hộp 30 viên hỗ trợ tăng cường sức đề kháng và giảm mệt mỏi.", p: 125000 },
+        { c: "vit", rx: false, n: "Dầu Cá Omega-3 Nguyên Chất", d: "Hộp 60 viên nang mềm hỗ trợ thị lực, tim mạch và trí não.", p: 290000 }
+      ];
+      var cat = "all", cart = [];
+      function setC(c, b) {
+        cat = c;
+        document.querySelectorAll(".cat").forEach(function (e) { e.classList.remove("on"); });
+        b.classList.add("on");
+        render();
+      }
+      function render() {
+        var q = (document.getElementById("q").value || "").toLowerCase(), h = "";
+        DRUGS.forEach(function (x, i) {
+          if (cat !== "all" && x.c !== cat) return;
+          if (q && (x.n + " " + x.d).toLowerCase().indexOf(q) === -1) return;
+          h += '<article class="card"><span class="tag ' + (x.rx ? "rx" : "otc") + '">' + (x.rx ? "Dược sĩ tư vấn" : "Không kê đơn (OTC)") + '</span><h3>' + x.n + '</h3><p>' + x.d + '</p><div class="c-foot"><span class="pr">' + x.p.toLocaleString("vi-VN") + '₫</span><button class="add" type="button" onclick="add(' + i + ')">+ Chọn mua</button></div></article>';
+        });
+        document.getElementById("grid").innerHTML = h || '<p style="color:var(--muted)">Không tìm thấy sản phẩm phù hợp — hãy gửi tên thuốc ở khung tư vấn phía dưới.</p>';
+      }
+      function add(i) {
+        cart.push(DRUGS[i]);
+        var s = cart.reduce(function (a, b) { return a + b.p; }, 0);
+        document.getElementById("cc").textContent = cart.length + " sản phẩm";
+        document.getElementById("ct").textContent = s.toLocaleString("vi-VN") + "₫";
+      }
+      function checkout() {
+        if (!cart.length) { alert("Hãy chọn ít nhất 1 sản phẩm trước nhé!"); return; }
+        alert("Đã tạo đơn giao hỏa tốc 2 giờ (" + cart.length + " sản phẩm). Dược sĩ sẽ gọi xác nhận hướng dẫn sử dụng trước khi giao!");
+      }
+      render();
+    </script>
+  </body>
+</html>

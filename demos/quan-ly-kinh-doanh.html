@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BizFlow Retail OS — Mẫu Web Quản Lý Kinh Doanh (POS · Kho · Doanh Thu)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#f4f6f9;--surface:#ffffff;--dark:#0f172a;--ink:#0f172a;--muted:#64748b;--brand:#2563eb;--green:#16a34a;--red:#dc2626;--border:#e2e8f0}
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+      button{touch-action:manipulation;font-family:inherit}
+      button:active{transform:scale(.97)}
+      .shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+      @media(max-width:780px){.shell{grid-template-columns:1fr}}
+      aside{background:var(--dark);color:#e2e8f0;padding:20px 16px;display:flex;flex-direction:column;gap:8px}
+      .logo{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:#fff;padding:6px 10px 16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}
+      .logo span{color:#38bdf8}
+      .nav-btn{width:100%;text-align:left;background:transparent;border:none;color:#94a3b8;padding:10px 12px;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+      .nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+      .nav-btn.on{background:#2563eb;color:#fff}
+      .side-foot{margin-top:auto;font-size:.76rem;color:#64748b;padding:12px 10px 0;border-top:1px solid rgba(255,255,255,.08)}
+      @media(max-width:780px){aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.logo{border:none;padding:0 8px 0 0;margin:0}.nav-btn{width:auto;padding:8px 12px}.side-foot{display:none}}
+      main{padding:24px;max-width:1120px;width:100%}
+      .top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+      .top-bar h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+      .live-dot{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--green);background:#dcfce7;padding:5px 12px;border-radius:999px}
+      .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+      .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+      .kpi span{font-size:.78rem;font-weight:600;color:var(--muted)}
+      .kpi b{display:block;font-size:1.55rem;font-weight:800;margin-top:4px;letter-spacing:-.02em}
+      .kpi.b b{color:var(--brand)} .kpi.g b{color:var(--green)} .kpi.r b{color:var(--red)}
+      .pane{display:none} .pane.on{display:block}
+      .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
+      .card h2{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+      .pos-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+      @media(max-width:860px){.pos-grid{grid-template-columns:1fr}}
+      table{width:100%;border-collapse:collapse;font-size:.86rem}
+      th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+      th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+      .btn{background:var(--brand);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer}
+      .btn.g{background:var(--green)}
+      .pill{font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:999px}
+      .pill.ok{background:#dcfce7;color:#166534}
+      .pill.low{background:#fee2e2;color:#991b1b}
+      .add-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+      .add-form input{padding:9px 11px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:.86rem}
+      .chart-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:170px;padding-top:16px}
+      .bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+      .bar-fill{width:100%;max-width:44px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);transition:height .25s ease}
+      .bar-col span{font-size:.74rem;color:var(--muted);font-weight:600}
+      .bar-col small{font-size:.72rem;font-weight:700;color:var(--ink)}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="logo">BIZFLOW <span>POS</span></div>
+        <button class="nav-btn on" type="button" onclick="sw('pos',this)">🧾 Bán hàng POS</button>
+        <button class="nav-btn" type="button" onclick="sw('kho',this)">📦 Quản lý kho</button>
+        <button class="nav-btn" type="button" onclick="sw('rev',this)">📊 Doanh thu &amp; Đơn</button>
+        <div class="side-foot">Phân quyền: Chủ cửa hàng<br>Đồng bộ đám mây realtime</div>
+      </aside>
+      <main>
+        <div class="top-bar">
+          <h1>Bảng điều khiển kinh doanh</h1>
+          <span class="live-dot">● Đang hoạt động trực tuyến</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi b"><span>Doanh thu hôm nay</span><b id="k-rev">18.450.000₫</b></div>
+          <div class="kpi g"><span>Hóa đơn hoàn tất</span><b id="k-ord">46 đơn</b></div>
+          <div class="kpi r"><span>Cảnh báo sắp hết kho</span><b id="k-low">1 mã</b></div>
+        </div>
+
+        <section class="pane on" id="p-pos">
+          <div class="pos-grid">
+            <div class="card">
+              <h2>Chọn sản phẩm bán nhanh (tự trừ tồn kho)</h2>
+              <table><thead><tr><th>Sản phẩm</th><th>Giá bán</th><th>Tồn</th><th></th></tr></thead><tbody id="pos-list"></tbody></table>
+            </div>
+            <div class="card">
+              <h2>Hóa đơn đang tạo</h2>
+              <div id="bill-items" style="min-height:120px;font-size:.86rem;color:var(--muted)">Bấm «+ Bán» bên trái để thêm hàng vào hóa đơn.</div>
+              <div style="border-top:1px dashed var(--border);margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:800;font-size:1.08rem">
+                <span>Tổng thanh toán</span><span id="bill-tot" style="color:var(--green)">0₫</span>
+              </div>
+              <button class="btn g" style="width:100%;margin-top:12px;padding:11px;font-size:.9rem" type="button" onclick="payBill()">Thanh toán &amp; Trừ kho ngay</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane" id="p-kho">
+          <div class="card">
+            <h2>Nhập mã hàng mới vào kho</h2>
+            <div class="add-form">
+              <input id="ni-name" placeholder="Tên sản phẩm mới" />
+              <input id="ni-price" type="number" placeholder="Giá bán (VD: 250000)" />
+              <input id="ni-qty" type="number" placeholder="Số lượng nhập" />
+              <button class="btn" type="button" onclick="addStock()">+ Thêm vào kho</button>
+            </div>
+            <table><thead><tr><th>Mã</th><th>Tên hàng</th><th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th><th>Nhập nhanh</th></tr></thead><tbody id="kho-list"></tbody></table>
+          </div>
+        </section>
+
+        <section class="pane" id="p-rev">
+          <div class="card">
+            <h2>Biểu đồ doanh thu 7 ngày gần nhất (triệu VNĐ)</h2>
+            <div class="chart-wrap" id="chart"></div>
+          </div>
+          <div class="card">
+            <h2>Lịch sử hóa đơn vừa xuất</h2>
+            <table><thead><tr><th>Thời gian</th><th>Nội dung</th><th>Tổng tiền</th></tr></thead><tbody id="log-list">
+              <tr><td>14:25</td><td>Serum Phục Hồi B5 ×2</td><td style="color:var(--green);font-weight:700">980.000₫</td></tr>
+              <tr><td>13:10</td><td>Combo Dưỡng Da 3 Món ×1</td><td style="color:var(--green);font-weight:700">1.250.000₫</td></tr>
+            </tbody></table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      var rev = 18450000, ords = 46;
+      var INV = [
+        { id: "SP01", n: "Serum Phục Hồi B5", p: 490000, q: 14 },
+        { id: "SP02", n: "Kem Chống Nắng SPF50", p: 320000, q: 4 },
+        { id: "SP03", n: "Sữa Rửa Mặt Dịu Nhẹ", p: 210000, q: 22 },
+        { id: "SP04", n: "Combo Dưỡng Da 3 Món", p: 1250000, q: 8 }
+      ];
+      var DAYS = [
+        { d: "T2", v: 12.4 }, { d: "T3", v: 15.1 }, { d: "T4", v: 13.8 },
+        { d: "T5", v: 16.9 }, { d: "T6", v: 21.2 }, { d: "T7", v: 24.5 }, { d: "CN", v: 18.5 }
+      ];
+      var bill = [];
+      function sw(id, b) {
+        document.querySelectorAll(".nav-btn").forEach(function (e) { e.classList.remove("on"); });
+        b.classList.add("on");
+        document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("on"); });
+        document.getElementById("p-" + id).classList.add("on");
+      }
+      function drawChart() {
+        DAYS[6].v = +(rev / 1000000).toFixed(1);
+        var max = Math.max.apply(null, DAYS.map(function (x) { return x.v; }));
+        var h = "";
+        DAYS.forEach(function (x) {
+          var pct = Math.max(12, Math.round((x.v / max) * 100));
+          h += '<div class="bar-col"><small>' + x.v + 'tr</small><div class="bar-fill" style="height:' + pct + '%"></div><span>' + x.d + '</span></div>';
+        });
+        document.getElementById("chart").innerHTML = h;
+      }
+      function draw() {
+        document.getElementById("k-rev").textContent = rev.toLocaleString("vi-VN") + "₫";
+        document.getElementById("k-ord").textContent = ords + " đơn";
+        var low = INV.filter(function (x) { return x.q <= 5; }).length;
+        document.getElementById("k-low").textContent = low + " mã";
+        var ph = "", kh = "";
+        INV.forEach(function (x, i) {
+          ph += '<tr><td><b>' + x.n + '</b></td><td>' + x.p.toLocaleString("vi-VN") + '₫</td><td>' + x.q + '</td><td><button class="btn" type="button" onclick="addBill(' + i + ')">+ Bán</button></td></tr>';
+          kh += '<tr><td>' + x.id + '</td><td><b>' + x.n + '</b></td><td>' + x.p.toLocaleString("vi-VN") + '₫</td><td><b>' + x.q + '</b></td><td><span class="pill ' + (x.q <= 5 ? "low" : "ok") + '">' + (x.q <= 5 ? "Sắp hết" : "Ổn định") + '</span></td><td><button class="btn" type="button" onclick="restock(' + i + ')">+10</button></td></tr>';
+        });
+        document.getElementById("pos-list").innerHTML = ph;
+        document.getElementById("kho-list").innerHTML = kh;
+        var s = 0, bh = "";
+        bill.forEach(function (b) {
+          s += b.p;
+          bh += '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>' + b.n + '</span><b>' + b.p.toLocaleString("vi-VN") + '₫</b></div>';
+        });
+        document.getElementById("bill-items").innerHTML = bh || "Bấm «+ Bán» bên trái để thêm hàng vào hóa đơn.";
+        document.getElementById("bill-tot").textContent = s.toLocaleString("vi-VN") + "₫";
+        drawChart();
+      }
+      function addBill(i) {
+        if (INV[i].q <= 0) { alert("Sản phẩm đã hết hàng trong kho!"); return; }
+        INV[i].q--;
+        bill.push(INV[i]);
+        draw();
+      }
+      function restock(i) { INV[i].q += 10; draw(); }
+      function addStock() {
+        var n = document.getElementById("ni-name").value.trim();
+        var p = +document.getElementById("ni-price").value;
+        var q = +document.getElementById("ni-qty").value;
+        if (!n || !p || !q) { alert("Vui lòng nhập đủ tên sản phẩm, giá bán và số lượng."); return; }
+        INV.push({ id: "SP0" + (INV.length + 1), n: n, p: p, q: q });
+        document.getElementById("ni-name").value = "";
+        document.getElementById("ni-price").value = "";
+        document.getElementById("ni-qty").value = "";
+        draw();
+      }
+      function payBill() {
+        if (!bill.length) { alert("Hãy thêm ít nhất 1 sản phẩm vào hóa đơn!"); return; }
+        var s = bill.reduce(function (a, b) { return a + b.p; }, 0);
+        rev += s; ords++;
+        var now = new Date().toTimeString().slice(0, 5);
+        var tr = '<tr><td>' + now + '</td><td>Đơn POS (' + bill.length + ' sản phẩm)</td><td style="color:var(--green);font-weight:700">' + s.toLocaleString("vi-VN") + '₫</td></tr>';
+        document.getElementById("log-list").innerHTML = tr + document.getElementById("log-list").innerHTML;
+        bill = [];
+        draw();
+        alert("Thanh toán thành công " + s.toLocaleString("vi-VN") + "₫ — Đã tự động cập nhật doanh thu & trừ tồn kho!");
+      }
+      draw();
+    </script>
+  </body>
+</html>
