@@ -1445,7 +1445,7 @@
 
         <h1 class="page-title">Thư Viện Skill &amp; Tool AI Miễn Phí</h1>
         <hr class="section-line" />
-        <p class="intro-text">Kho 42 công cụ &amp; skill AI mã nguồn mở tuyển chọn từ GitHub: từ <strong>quản lý đa AI Agent</strong>, <strong>lập trình bằng AI</strong> cho tới <strong>làm video, giọng đọc &amp; tự động hóa</strong>. Bấm «Mở khóa &amp; Tải về» để xem hướng dẫn cài đặt chi tiết — đăng ký đủ cả 4 kênh của Ánh và xác minh tự động để nhận link tải thật từ máy chủ.</p>
+        <p class="intro-text">Kho 42 công cụ &amp; skill AI mã nguồn mở tuyển chọn từ GitHub: từ <strong>quản lý đa AI Agent</strong>, <strong>lập trình bằng AI</strong> cho tới <strong>làm video, giọng đọc &amp; tự động hóa</strong>. Bấm «Mở khóa &amp; Tải về» để xem hướng dẫn cài đặt chi tiết — đăng ký đủ 3 kênh YouTube + 1 trang Facebook của Ánh và xác minh tự động để nhận link tải thật từ máy chủ.</p>
         <p class="gate-line">🔐 Bắt buộc đăng ký đủ <span class="hl">3 kênh YouTube</span> (xác minh thật qua Google) + <span class="hl">theo dõi Facebook Ánh</span> để mở khóa link tải — không thể bỏ qua.</p>
         <div class="tools-toolbar">
           <div class="tool-search-wrap">
@@ -3027,7 +3027,7 @@
           free: { text: "Kho hiện có 42 tool & skill AI miễn phí (Quản lý AI Agent, Lập trình AI, Làm Video AI, Giọng đọc...). Để lấy link tải thật từ máy chủ, bạn vào Công cụ miễn phí → bấm «Mở khóa & Tải về» → đăng ký đủ 3 kênh YouTube của Ánh (xác minh tự động bằng Google OAuth) + theo dõi Facebook Ánh là mở khóa toàn bộ kho ngay!", acts: [["page", "tools-free", "🎁 Tới thư viện miễn phí"]] },
           donate: { text: "Bạn vào mục Mời Ánh, chọn một món — trà đá 5.000₫, cà phê 15.000₫, bia 30.000₫, phở 40.000₫, cơm 100.000₫ — rồi quét mã QR Timo của Ánh bằng app ngân hàng là xong. Mỗi món mời là thêm nhiên liệu cho một video mới, Ánh cảm ơn bạn nhiều lắm!", acts: [["page", "donate", "🍜 Tới mục Mời Ánh"]] },
           aff: { text: "Ở mục «Đồ Ánh gợi ý» có các món gia dụng, nhà bếp và chăm sóc sức khỏe Ánh đã giới thiệu, kèm link Shopee affiliate. Bạn bấm vào mua thì giá bạn trả không đổi, Ánh nhận một chút hoa hồng từ Shopee để nuôi kênh.", acts: [["page", "affiliate", "🛒 Xem đồ Ánh gợi ý"]] },
-          prices: { text: "Em tóm tắt giá cho bạn nè: Dịch vụ Xây dựng Website doanh nghiệp 500.000₫ – 5.000.000₫ · Khóa «Video AI Kiếm Tiền» 699.000₫ · Gói Học AI 1 kèm 1 là 999.000₫ · Xưởng Hoạt Hình 2D & 3D là 1.200.000₫ · CapCap là 300.000₫. Còn 41 công cụ AI trong thư viện thì miễn phí hoàn toàn sau khi đăng ký đủ 4 kênh của Ánh!", acts: [["href", "lam-web.html", "🌐 Xem bảng giá Làm Web"], ["page", "courses", "🎓 Xem Khóa học"]] },
+          prices: { text: "Em tóm tắt giá cho bạn nè: Dịch vụ Xây dựng Website doanh nghiệp 500.000₫ – 5.000.000₫ · Khóa «Video AI Kiếm Tiền» 699.000₫ · Gói Học AI 1 kèm 1 là 999.000₫ · Xưởng Hoạt Hình 2D & 3D là 1.200.000₫ · CapCap là 300.000₫. Còn 41 công cụ AI trong thư viện thì miễn phí hoàn toàn sau khi đăng ký đủ 3 kênh YouTube + 1 trang Facebook của Ánh!", acts: [["href", "lam-web.html", "🌐 Xem bảng giá Làm Web"], ["page", "courses", "🎓 Xem Khóa học"]] },
           hello: { text: "Chào bạn 👋 Em là trợ lý tự động của Skill AI Miễn Phí. Bạn cứ hỏi em về dịch vụ làm web doanh nghiệp (500k – 5 triệu), kho 42 tool AI miễn phí, khóa học hay cách mời Ánh — em trả lời ngay. Bấm một câu gợi ý bên dưới cho nhanh cũng được nè.", acts: [] },
           fallback: { text: "Câu này ngoài bộ đáp án em được dạy nên em chưa trả lời chắc chắn được 😅 Bạn nhắn thẳng Ánh trên Telegram nhé — Ánh trả lời trực tiếp cho bạn luôn.", acts: [["tg", null, "💬 Nhắn Ánh trên Telegram"]] }
         };
@@ -3288,7 +3288,7 @@
         if (toolSearchEl) toolSearchEl.addEventListener("input", applyToolFilter);
         applyToolFilter();
 
-        /* ---------- trạng thái xác minh 4 kênh (lưu sessionToken do Worker ký) ---------- */
+        /* ---------- trạng thái xác minh 3 kênh YouTube + 1 trang Facebook (lưu sessionToken do Worker ký) ---------- */
         var gateState = {
           ytStatus: { ti: null, hoso: null, oanh: null }, /* null = chưa kiểm tra, true = đã sub, false = chưa sub */
           fbDone: false,
@@ -3803,7 +3803,7 @@
                       ["🔌", "Tương thích mọi mô hình AI", "Cắm OpenAI, Claude, Gemini hoặc model miễn phí chạy local qua Ollama."]
                     ],
                     steps: [
-                      "Xác minh đủ 4 kênh bên dưới để mở link GitHub chính thức của CrewAI.",
+                      "Xác minh đủ 3 kênh YouTube + 1 trang Facebook bên dưới để mở link GitHub chính thức của CrewAI.",
                       "Cài Python 3.10+ rồi chạy lệnh: pip install crewai crewai-tools",
                       "Chạy lệnh crewai create crew ten-du-an để tạo khung đội Agent mẫu.",
                       "Điền vai trò từng Agent trong file agents.yaml, khai báo API key rồi chạy crewai run."
@@ -3821,7 +3821,7 @@
                       ["🖥️", "Giao diện web trực quan", "Theo dõi từng dòng lệnh, file đã sửa và duyệt kết quả ngay trên trình duyệt."]
                     ],
                     steps: [
-                      "Xác minh đủ 4 kênh để lấy link GitHub của OpenHands.",
+                      "Xác minh đủ 3 kênh YouTube + 1 trang Facebook để lấy link GitHub của OpenHands.",
                       "Cài Docker Desktop trên máy tính của bạn.",
                       "Chạy câu lệnh docker khởi động trong mục Quick Start của README.",
                       "Mở http://localhost:3000, nhập API key (Claude/Gemini/GPT) và giao nhiệm vụ đầu tiên."
@@ -3839,7 +3839,7 @@
                       ["🚀", "Xuất bản thành Web & API ngay", "Xây xong là có link web chia sẻ hoặc mã nhúng chatbot vào website bán hàng."]
                     ],
                     steps: [
-                      "Mở khóa link GitHub langgenius/dify sau khi xác minh đủ 4 kênh.",
+                      "Mở khóa link GitHub langgenius/dify sau khi xác minh đủ 3 kênh YouTube + 1 trang Facebook.",
                       "Tải mã nguồn về máy hoặc VPS có cài Docker Compose.",
                       "Vào thư mục docker, copy file .env.example thành .env rồi chạy: docker compose up -d",
                       "Mở trình duyệt vào http://localhost/install để tạo tài khoản quản trị và dựng Agent đầu tiên."
@@ -4105,7 +4105,7 @@
                   }
                 };
 
-        /* ---------- render & xác minh cổng 4 kênh thật (không thể gian lận) ---------- */
+        /* ---------- render & xác minh cổng xác minh thật — 3 kênh YouTube + 1 trang Facebook (không thể gian lận) ---------- */
         var fmOverlay = document.getElementById("unlock-popup");
         var fmBody = document.getElementById("fm-body");
         var activeCard = null;
@@ -4129,7 +4129,7 @@
           } else if (data.zip && data.url) {
             html = '<a class="btn" href="' + data.url + '" target="_blank" rel="noopener">⬇ Tải gói ZIP — ' + title + ' →</a><p class="gh-note">' + (data.note || 'Gói đóng gói sẵn kèm hướng dẫn tiếng Việt từng bước.') + '</p>';
           } else if (data.url) {
-            html = '<a class="btn" href="' + data.url + '" target="_blank" rel="noopener">⬇ Tải công cụ — Mở GitHub của ' + title + ' →</a><p class="gh-note">' + (data.note || 'Link tải thật được trả về từ máy chủ sau khi xác minh đủ 4 kênh.') + '</p>';
+            html = '<a class="btn" href="' + data.url + '" target="_blank" rel="noopener">⬇ Tải công cụ — Mở GitHub của ' + title + ' →</a><p class="gh-note">' + (data.note || 'Link tải thật được trả về từ máy chủ sau khi xác minh đủ 3 kênh YouTube + 1 trang Facebook.') + '</p>';
           }
           slot.innerHTML = html;
           slot.classList.add("open");
@@ -4182,7 +4182,7 @@
             if (gateState.sessionToken) {
               userBar.classList.add("show");
               var uSpan = userBar.querySelector("span");
-              if (uSpan) uSpan.textContent = "✅ Đã xác minh đủ 4 kênh" + (gateState.userLabel ? (" (" + gateState.userLabel + ")") : "");
+              if (uSpan) uSpan.textContent = "✅ Đã xác minh đủ 3 kênh YouTube + 1 trang Facebook" + (gateState.userLabel ? (" (" + gateState.userLabel + ")") : "");
             } else {
               userBar.classList.remove("show");
             }
@@ -4258,8 +4258,8 @@
                 sessionStorage.setItem("kp_gate_user", gateState.userLabel);
               }
               gateState.unlockedCache[title] = res.download;
-              setGateStatus("ok", "🎉 Xác minh thành công cả 4 kênh! Link tải thật đã được mở khóa bên dưới.");
-              showToast("Đã xác minh đủ 4 kênh — cảm ơn bạn! 🎉");
+              setGateStatus("ok", "🎉 Xác minh thành công 3 kênh YouTube + 1 trang Facebook! Link tải thật đã được mở khóa bên dưới.");
+              showToast("Đã xác minh đủ 3 kênh YouTube + 1 trang Facebook — cảm ơn bạn! 🎉");
               renderGateUI();
               renderDownloadBox(title, res.download);
             } else {
@@ -4341,13 +4341,14 @@
           if (isPaid) {
             html += '<div class="fm-gate"><div class="muse-code-box"><div class="muse-code-label">Giá bán của Ánh — mua một lần</div><div class="muse-code">300.000đ</div><button class="btn buy-scroll" type="button">💳 Tới mục quét mã thanh toán →</button><p class="gh-note">Chuyển khoản 300.000đ với nội dung «Mua CapCap», rồi nhắn Facebook Ánh để nhận gói cài đặt + hướng dẫn.</p></div></div>';
           } else {
-            html += '<div class="fm-gate"><div class="gate-title">🔐 Cổng xác minh thật — Đăng ký đủ 4 kênh để máy chủ mở khóa link tải:</div>';
+            html += '<div class="fm-gate"><div class="gate-title">🔐 Cổng xác minh thật — Đăng ký đủ 3 kênh YouTube + 1 trang Facebook để máy chủ mở khóa link tải:</div>';
             REQUIRED_CHANNELS.forEach(function (ch, idx) {
               html += '<a class="gate-step" data-ch="' + ch.id + '" href="' + ch.url + '" target="_blank" rel="noopener"><span class="n">' + (idx + 1) + '</span><span>' + ch.label + '</span><span class="st">Chưa làm</span></a>';
             });
             html += '<div class="gate-oauth-box">' +
               '<div class="gate-user-bar" id="gate-user-bar"><span></span><button type="button" id="btn-gate-logout">Đổi tài khoản Google</button></div>' +
               '<button class="btn" id="btn-verify-yt" type="button">' + (gateState.accessToken ? '🔄 Kiểm tra lại 3 kênh YouTube' : '🔐 Đăng nhập Google &amp; Xác minh 3 kênh YouTube') + '</button>' +
+              '<p class="gate-oauth-note">ℹ️ Nút đăng nhập Google chỉ bấm được sau khi bạn làm xong bước mở trang Facebook của Ánh ở trên: bấm Theo dõi và ở lại ít nhất 10 giây rồi quay lại đây nhé.</p>' +
               '<p class="gate-oauth-note">🛡️ Chỉ xin quyền <strong>chỉ đọc danh sách kênh đã đăng ký</strong> (<code>youtube.readonly</code>) để xác minh chống gian lận — không lưu mật khẩu Google, không chỉnh sửa tài khoản, phiên hết hạn sau 30 phút. Xem <a href="privacy.html" target="_blank" rel="noopener">Chính sách riêng tư</a> &amp; <a href="terms.html" target="_blank" rel="noopener">Điều khoản sử dụng</a>.</p>' +
               '<div class="gate-status" id="gate-status" role="status" aria-live="polite"></div>' +
               '</div><div class="gh-slot"></div></div>';
