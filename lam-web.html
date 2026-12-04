@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Thiết Kế Website Doanh Nghiệp &amp; Quản Lý Kinh Doanh (500k – 5 Triệu) · Khám Phá AI</title>
+    <meta name="description" content="Dịch vụ xây dựng website chuyên nghiệp cho doanh nghiệp và hộ kinh doanh từ 500.000đ đến 5.000.000đ: Spa, Nhà hàng, Hiệu thuốc GPP, Shop bán hàng, Web quản lý kinh doanh POS/Kho/Doanh thu. Xem trực tiếp 6 mẫu web tương tác." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Poppins', system-ui, sans-serif;
+        background: #fff8f0;
+        color: #5c3a21;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.58;
+      }
+      button, a { -webkit-tap-highlight-color: transparent; }
+
+      /* ---------- header (đồng bộ nhận diện khamphaai.com) ---------- */
+      header.site {
+        background: linear-gradient(180deg, #f6ddba, #f2d3a8);
+        padding: 0.85rem 0 0.8rem;
+        box-shadow: 0 6px 18px rgba(217,72,15,0.34);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      nav.main-nav {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.7rem;
+      }
+      .brand-row { display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.45rem;
+        color: #d9480f;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        user-select: none;
+      }
+      .logo svg { width: 36px; height: 36px; flex: none; transform: rotate(5deg); }
+      ul.menu {
+        list-style: none;
+        display: flex;
+        gap: 0.55rem;
+        font-weight: 700;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.15rem 0.1rem 0.35rem;
+      }
+      ul.menu li { flex: none; }
+      ul.menu li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #7a3c10;
+        background: #fff6e8;
+        border: 2px solid #eec493;
+        border-radius: 999px;
+        padding: 0.48rem 0.96rem;
+        min-height: 42px;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        box-shadow: 0 3px 8px rgba(160,60,5,0.18);
+        transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      }
+      ul.menu li a .mi { font-size: 1.02rem; line-height: 1; }
+      ul.menu li a:hover { background: #ffe9cf; transform: translateY(-1px); }
+      ul.menu li a.active {
+        background: linear-gradient(135deg, #e8590c 0%, #f76707 55%, #ff922b 100%);
+        border-color: #c1440e;
+        color: #fff;
+        box-shadow: 0 7px 16px rgba(232,89,12,0.48);
+      }
+      @media (max-width: 560px) {
+        ul.menu { gap: 0.42rem; }
+        ul.menu li a { padding: 0.42rem 0.78rem; font-size: 0.84rem; }
+      }
+
+      /* ---------- layout ---------- */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1140px;
+        margin: 2rem auto;
+        padding: 0 1rem 3.5rem;
+      }
+      .sub-title {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 1.95rem;
+        color: #c1440e;
+        text-align: center;
+        margin: 3.4rem 0 0.45rem;
+        line-height: 1.2;
+      }
+      hr.section-line {
+        width: 6rem;
+        border: 2px solid #d9480f;
+        border-radius: 999px;
+        margin: 0 auto 1.4rem;
+      }
+      p.intro-text {
+        max-width: 800px;
+        margin: 0 auto 2rem;
+        font-size: 1.02rem;
+        line-height: 1.65;
+        color: #6b4b18;
+        text-align: center;
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        padding: 0.85rem 1.75rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #e8590c 0%, #f76707 55%, #ff922b 100%);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.96rem;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(232,89,12,0.42);
+        border: none;
+        user-select: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.52rem;
+        transition: filter 0.2s ease, transform 0.15s ease;
+        text-decoration: none;
+        min-height: 46px;
+        font-family: inherit;
+        text-align: center;
+      }
+      .btn:hover { filter: brightness(0.94); transform: translateY(-1px); }
+      .btn.ghost {
+        background: #fff6e8;
+        color: #d9480f;
+        border: 2px solid #d9480f;
+        box-shadow: 0 4px 10px rgba(217,72,15,0.18);
+      }
+      .btn.ghost:hover { background: #ffe9d2; }
+      .btn.dark {
+        background: linear-gradient(135deg, #3b2314, #5c3a21);
+        box-shadow: 0 8px 18px rgba(59,35,20,0.35);
+      }
+      .btn.small { padding: 0.52rem 1.15rem; min-height: 38px; font-size: 0.86rem; }
+
+      /* ---------- hero doanh nghiệp ---------- */
+      .hero {
+        background: linear-gradient(135deg, #2b1810 0%, #4b2514 48%, #7c3513 100%);
+        color: #fff8ef;
+        border-radius: 24px;
+        padding: 3rem 2.2rem 2.6rem;
+        box-shadow: 0 20px 44px rgba(92,38,12,0.32);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 340px; height: 340px;
+        right: -90px; top: -110px;
+        background: radial-gradient(circle, rgba(255,146,43,0.32) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 2rem;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; text-align: center; }
+        .hero { padding: 2.2rem 1.3rem; }
+      }
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(255,248,240,0.14);
+        border: 1px solid rgba(255,196,120,0.45);
+        color: #ffd8a8;
+        font-weight: 700;
+        font-size: 0.84rem;
+        padding: 6px 15px;
+        border-radius: 999px;
+        margin-bottom: 1rem;
+      }
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 2.55rem;
+        line-height: 1.14;
+        color: #fff;
+        margin-bottom: 0.9rem;
+      }
+      .hero h1 span { color: #ffad42; }
+      .hero p.lead {
+        color: #f6dfc7;
+        font-size: 1rem;
+        margin-bottom: 1.45rem;
+      }
+      .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+      @media (max-width: 860px) { .hero-actions { justify-content: center; } }
+      .hero-actions .btn.ghost {
+        background: rgba(255,248,240,0.12);
+        color: #fff8ef;
+        border-color: rgba(255,216,168,0.65);
+      }
+      .hero-actions .btn.ghost:hover { background: rgba(255,248,240,0.22); }
+      .hero-card {
+        background: rgba(255,248,240,0.09);
+        border: 1px solid rgba(255,216,168,0.28);
+        border-radius: 18px;
+        padding: 1.4rem;
+        backdrop-filter: blur(6px);
+      }
+      .hero-card-title {
+        font-weight: 800;
+        font-size: 0.92rem;
+        color: #ffd8a8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.9rem;
+      }
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .hm {
+        background: rgba(20,10,4,0.34);
+        border: 1px solid rgba(255,216,168,0.18);
+        border-radius: 12px;
+        padding: 0.8rem;
+        text-align: left;
+      }
+      .hm b { display: block; font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #ffad42; line-height: 1.15; }
+      .hm span { font-size: 0.78rem; color: #f6dfc7; }
+      .hero-sectors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .hero-sectors span {
+        background: rgba(255,255,255,0.12);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #fff8ef;
+      }
+
+      /* ---------- dải ngành nghề hỗ trợ ---------- */
+      .sector-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.9rem;
+        margin-top: 1.6rem;
+      }
+      .sector-item {
+        background: #fff6e8;
+        border: 1.5px solid #eed2ae;
+        border-radius: 14px;
+        padding: 0.95rem 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        box-shadow: 0 6px 14px rgba(217,72,15,0.1);
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .sector-item:hover { transform: translateY(-2px); border-color: #d9480f; }
+      .sector-item .si { font-size: 1.7rem; line-height: 1; }
+      .sector-item b { display: block; font-size: 0.9rem; color: #c1440e; }
+      .sector-item span { display: block; font-size: 0.76rem; color: #7a4f15; }
+
+      /* ---------- bảng giá 4 gói ---------- */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.35rem;
+        align-items: stretch;
+      }
+      .tier-card {
+        background: #fff6e8;
+        border: 2px solid #ecd9b8;
+        border-radius: 18px;
+        padding: 1.65rem 1.35rem 1.45rem;
+        box-shadow: 0 10px 22px rgba(217,72,15,0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .tier-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(217,72,15,0.22); }
+      .tier-card.featured {
+        border: 2.5px solid #e8590c;
+        background: linear-gradient(180deg, #fffbf4 0%, #fff0d9 100%);
+      }
+      .tier-badge {
+        position: absolute;
+        top: -12px;
+        right: 16px;
+        background: linear-gradient(135deg, #e8590c, #ff922b);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(217,72,15,0.35);
+      }
+      .tier-name {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 1.3rem;
+        color: #c1440e;
+      }
+      .tier-price {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: #ff5400;
+        line-height: 1.1;
+      }
+      .tier-price span {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #a0764a;
+      }
+      .tier-fit { font-size: 0.86rem; color: #7a4f15; }
+      .tier-list {
+        list-style: none;
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.86rem;
+        color: #5c3a21;
+        margin: 0.25rem 0 0.6rem;
+        flex: 1;
+      }
+      .tier-list li::before { content: "✔ "; color: #2e7d46; font-weight: 800; }
+      .tier-time {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #8c5a2b;
+        background: #f7eee0;
+        border-radius: 10px;
+        padding: 6px 10px;
+        text-align: center;
+      }
+      .tier-card .btn { width: 100%; }
+
+      /* ---------- bảng so sánh chi tiết ---------- */
+      .compare-wrap {
+        margin-top: 2rem;
+        background: #fff6e8;
+        border: 1.5px solid #ecd9b8;
+        border-radius: 18px;
+        overflow-x: auto;
+        box-shadow: 0 10px 22px rgba(217,72,15,0.12);
+      }
+      table.compare {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+        font-size: 0.88rem;
+      }
+      table.compare th, table.compare td {
+        padding: 0.85rem 0.9rem;
+        text-align: center;
+        border-bottom: 1px solid #f0dec2;
+      }
+      table.compare th:first-child, table.compare td:first-child {
+        text-align: left;
+        font-weight: 700;
+        color: #5c3a21;
+        width: 30%;
+      }
+      table.compare thead th {
+        background: #f6ddba;
+        color: #c1440e;
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+      table.compare tbody tr:nth-child(even) { background: rgba(255,255,255,0.45); }
+      .ck { color: #2e7d46; font-weight: 800; }
+      .no { color: #c4a482; }
+
+      /* ---------- kho 6 mẫu web doanh nghiệp demo ---------- */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        justify-content: center;
+        margin-bottom: 1.8rem;
+      }
+      .filter-btn {
+        background: #fff6e8;
+        border: 1.5px solid #ecd9b8;
+        color: #7a3c10;
+        border-radius: 999px;
+        padding: 0.48rem 1.1rem;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .filter-btn:hover { background: #ffe9cf; }
+      .filter-btn.active {
+        background: linear-gradient(135deg, #e8590c, #ff922b);
+        border-color: #c1440e;
+        color: #fff;
+        box-shadow: 0 5px 12px rgba(232,89,12,0.35);
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.6rem;
+      }
+      .demo-card {
+        background: #fff6e8;
+        border-radius: 18px;
+        box-shadow: 0 12px 26px rgba(217,72,15,0.16);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1.5px solid #eed6b5;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .demo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(217,72,15,0.24); }
+      .demo-card.hidden { display: none; }
+      .demo-thumb {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        cursor: pointer;
+        border-bottom: 1.5px solid #ecd9b8;
+      }
+      .demo-thumb-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 14px;
+        justify-content: space-between;
+        transition: transform 0.3s ease;
+      }
+      .demo-card:hover .demo-thumb-inner { transform: scale(1.03); }
+      .demo-price-badge {
+        position: absolute;
+        top: 10px; left: 10px; z-index: 3;
+        background: rgba(217,72,15,0.95);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+      }
+      .demo-live-badge {
+        position: absolute;
+        top: 10px; right: 10px; z-index: 3;
+        background: rgba(15,15,15,0.78);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        backdrop-filter: blur(4px);
+      }
+      .demo-body {
+        padding: 1.3rem 1.35rem 1.45rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        flex: 1;
+      }
+      .demo-sector {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #2e7d46;
+      }
+      .demo-body h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.28rem;
+        color: #c1440e;
+        line-height: 1.25;
+      }
+      .demo-body p { font-size: 0.89rem; color: #7a4f15; }
+      .demo-specs {
+        list-style: none;
+        display: grid;
+        gap: 0.32rem;
+        font-size: 0.82rem;
+        color: #5c3a21;
+        background: #fffdf8;
+        border: 1px dashed #e6caa3;
+        border-radius: 12px;
+        padding: 0.7rem 0.85rem;
+        flex: 1;
+      }
+      .demo-specs li::before { content: "• "; color: #d9480f; font-weight: 900; }
+      .demo-actions { display: flex; gap: 0.6rem; margin-top: 0.35rem; flex-wrap: wrap; }
+      .demo-actions .btn { flex: 1; min-width: 132px; padding: 0.6rem 0.95rem; font-size: 0.87rem; min-height: 42px; }
+
+      /* ---------- bộ chọn kiểu mẫu & ước tính chi phí ---------- */
+      .builder {
+        background: #fff6e8;
+        border: 2px dashed #d9932c;
+        border-radius: 20px;
+        padding: 1.9rem 1.6rem;
+        margin-top: 2.5rem;
+        box-shadow: 0 12px 24px rgba(217,72,15,0.14);
+      }
+      .builder h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.55rem;
+        color: #c1440e;
+        text-align: center;
+        margin-bottom: 0.35rem;
+      }
+      .builder > p { text-align: center; font-size: 0.93rem; color: #7a4f15; margin-bottom: 1.4rem; }
+      .b-step-lbl { font-weight: 800; font-size: 0.9rem; color: #5c3a21; margin: 1rem 0 0.55rem; }
+      .style-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 0.65rem;
+      }
+      .style-opt {
+        background: #fffdf9;
+        border: 1.5px solid #ecd9b8;
+        border-radius: 12px;
+        padding: 0.75rem 0.9rem;
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        color: #5c3a21;
+        transition: all 0.15s ease;
+      }
+      .style-opt b { display: block; font-size: 0.88rem; color: #c1440e; }
+      .style-opt span { font-size: 0.77rem; color: #7a4f15; }
+      .style-opt.active { border-color: #d9480f; background: #fff0dc; box-shadow: 0 4px 12px rgba(217,72,15,0.18); }
+      .est-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 1.4rem;
+      }
+      .est-opt {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        background: #fffdf9;
+        border: 1.5px solid #ecd9b8;
+        border-radius: 12px;
+        padding: 0.68rem 0.85rem;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #5c3a21;
+      }
+      .est-opt input { width: 17px; height: 17px; accent-color: #d9480f; cursor: pointer; flex: none; }
+      .est-opt.checked { border-color: #d9480f; background: #fff0dc; }
+      .est-opt small { margin-left: auto; color: #d9480f; font-weight: 800; white-space: nowrap; }
+      .est-result {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: #f7eee0;
+        border-radius: 14px;
+        padding: 1.15rem 1.35rem;
+      }
+      .est-price-box .lbl { font-size: 0.82rem; color: #7a4f15; font-weight: 600; }
+      .est-price-box .val {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: #ff5400;
+        line-height: 1.15;
+      }
+      .est-price-box .rec { font-size: 0.85rem; color: #2e7d46; font-weight: 700; }
+
+      /* ---------- quy trình & cam kết ---------- */
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1.15rem;
+      }
+      .proc-card {
+        background: #fff6e8;
+        border-radius: 16px;
+        padding: 1.35rem;
+        box-shadow: 0 8px 18px rgba(217,72,15,0.13);
+        border: 1px solid #ecd9b8;
+      }
+      .proc-num {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: linear-gradient(135deg, #d9480f, #ff922b);
+        color: #fff; font-weight: 900; font-family: 'Playfair Display', serif;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; margin-bottom: 0.7rem;
+      }
+      .proc-card h3 { font-family: 'Playfair Display', serif; color: #c1440e; font-size: 1.1rem; margin-bottom: 0.35rem; }
+      .proc-card p { font-size: 0.87rem; color: #7a4f15; }
+
+      .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+      .faq-list details {
+        background: #fff6e8;
+        border-radius: 14px;
+        box-shadow: 0 6px 14px rgba(217,72,15,0.11);
+        padding: 2px 20px;
+        border: 1px solid #ecd9b8;
+      }
+      .faq-list summary {
+        cursor: pointer; font-weight: 700; padding: 13px 0; min-height: 46px;
+        display: flex; align-items: center; color: #5c3a21;
+      }
+      .faq-list details p { color: #7a4f15; font-size: 0.92rem; padding-bottom: 13px; }
+
+      .cta-box {
+        background: linear-gradient(135deg, #fdeed3 0%, #ffe2b8 100%);
+        border: 2px dashed #e8590c;
+        border-radius: 22px;
+        padding: 2.3rem 1.6rem;
+        text-align: center;
+        margin-top: 3rem;
+        box-shadow: 0 12px 26px rgba(217,72,15,0.2);
+      }
+      .cta-box h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.9rem;
+        color: #c1440e;
+        margin-bottom: 0.5rem;
+      }
+      .cta-box p { max-width: 650px; margin: 0 auto 1.4rem; color: #7a4f15; }
+
+      /* ---------- modal xem demo trực tiếp ---------- */
+      .preview-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(24, 14, 6, 0.82);
+        z-index: 3000;
+        display: none;
+        flex-direction: column;
+        padding: 14px;
+        backdrop-filter: blur(5px);
+      }
+      .preview-overlay.show { display: flex; }
+      .preview-shell {
+        background: #fff8ef;
+        border-radius: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        max-width: 1360px;
+        width: 100%;
+        margin: 0 auto;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+      }
+      .preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        padding: 0.72rem 1rem;
+        background: #f6ddba;
+        border-bottom: 1.5px solid #e6c18f;
+        flex-wrap: wrap;
+      }
+      .preview-title-wrap { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+      .preview-title-wrap strong { color: #c1440e; font-size: 0.98rem; }
+      .preview-title-wrap span {
+        background: #d9480f; color: #fff; font-size: 0.75rem; font-weight: 800;
+        padding: 2px 10px; border-radius: 999px;
+      }
+      .vp-switch { display: flex; gap: 4px; background: #fff6e8; padding: 4px; border-radius: 999px; border: 1px solid #e6c18f; }
+      .vp-btn {
+        border: none; background: transparent; color: #7a4f15; font-family: inherit;
+        font-weight: 700; font-size: 0.8rem; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+      }
+      .vp-btn.active { background: #d9480f; color: #fff; }
+      .preview-bar-right { display: flex; align-items: center; gap: 0.55rem; }
+      .preview-close {
+        width: 38px; height: 38px; border-radius: 50%; border: 1px solid #d9932c;
+        background: #fff6e8; color: #5c3a21; font-weight: 800; font-size: 1rem; cursor: pointer;
+      }
+      .preview-stage {
+        flex: 1;
+        background: #1f1712;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        overflow: auto;
+        padding: 12px;
+      }
+      .preview-frame {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        transition: width 0.25s ease;
+      }
+      .preview-frame.vp-tablet { width: 768px; max-width: 100%; }
+      .preview-frame.vp-mobile { width: 390px; max-width: 100%; }
+      @media (max-width: 680px) {
+        .preview-overlay { padding: 6px; }
+        .vp-switch { display: none; }
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 80px); z-index: 4000;
+        background: #5c3a21; color: #fff8f0; font-weight: 600; font-size: 0.92rem;
+        padding: 12px 20px; border-radius: 999px; box-shadow: 0 10px 24px rgba(92,58,33,0.42);
+        opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; max-width: 90vw; text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+      footer.site {
+        text-align: center; color: #a0764a; font-size: 0.88rem; padding: 1.6rem 1rem 2rem;
+        border-top: 1px dashed #ecd9b8;
+      }
+      footer.site .links { display: flex; gap: 8px 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+      footer.site a { color: #d9480f; font-weight: 600; text-decoration: none; padding: 6px 2px; display: inline-block; }
+      footer.site a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+
+    <header class="site">
+      <nav class="main-nav" aria-label="Menu chính">
+        <div class="brand-row">
+          <a class="logo" href="index.html" aria-label="Về trang chủ Skill AI Miễn Phí">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="30" stroke="#d9480f" stroke-width="2" fill="#fff0dc"/>
+              <circle cx="22" cy="26" r="6" fill="#d9480f"/>
+              <circle cx="42" cy="26" r="6" fill="#d9480f"/>
+              <rect x="18" y="36" width="28" height="16" rx="2" ry="2" fill="#d9480f"/>
+              <rect x="22" y="40" width="6" height="6" fill="#fff0dc"/>
+              <rect x="36" y="40" width="6" height="6" fill="#fff0dc"/>
+              <line x1="26" y1="56" x2="38" y2="56" stroke="#d9480f" stroke-width="2"/>
+            </svg>
+            Skill AI Miễn Phí
+          </a>
+        </div>
+        <ul class="menu" role="menubar" aria-label="Thanh điều hướng chính">
+          <li><a href="index.html#home" role="menuitem"><span class="mi" aria-hidden="true">🏠</span>Trang chủ</a></li>
+          <li><a href="index.html#tools-free" role="menuitem"><span class="mi" aria-hidden="true">🎁</span>Công cụ miễn phí</a></li>
+          <li><a href="lam-web.html" class="active" role="menuitem"><span class="mi" aria-hidden="true">🌐</span>Xây dựng Web</a></li>
+          <li><a href="index.html#tools-paid" role="menuitem"><span class="mi" aria-hidden="true">👑</span>Công cụ trả phí</a></li>
+          <li><a href="index.html#courses" role="menuitem"><span class="mi" aria-hidden="true">🎓</span>Khóa học</a></li>
+          <li><a href="index.html#learn-ai" role="menuitem"><span class="mi" aria-hidden="true">🤖</span>Học AI</a></li>
+          <li><a href="index.html#about" role="menuitem"><span class="mi" aria-hidden="true">👋</span>Giới thiệu</a></li>
+          <li><a href="index.html#donate" role="menuitem"><span class="mi" aria-hidden="true">🍜</span>Mời Ánh</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO DOANH NGHIỆP -->
+      <section class="hero" aria-label="Dịch vụ thiết kế website doanh nghiệp">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-pill">🏢 Giải pháp Website Doanh Nghiệp &amp; Quản Lý Kinh Doanh</div>
+            <h1>Thiết Kế Website <span>Chuyên Nghiệp</span> Cho Cơ Sở &amp; Doanh Nghiệp</h1>
+            <p class="lead">Từ trang giới thiệu doanh nghiệp, đặt lịch <strong>Spa – Thẩm mỹ</strong>, Menu QR <strong>Nhà hàng</strong>, tra cứu <strong>Hiệu thuốc GPP</strong> tới <strong>Hệ thống quản lý bán hàng – kho – doanh thu</strong>. Thiết kế tối ưu ra đơn, hiển thị đẹp trên mọi thiết bị, trọn gói từ <strong>500.000₫ đến 5.000.000₫</strong>.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#mau-web">👀 Xem 6 mẫu web demo sống</a>
+              <a class="btn ghost" href="#bang-gia">📋 Xem bảng giá &amp; hạng mục</a>
+              <a class="btn ghost" href="#tu-chon">🧮 Chọn kiểu mẫu &amp; dự toán</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-title">Cam kết bàn giao chuẩn doanh nghiệp</div>
+            <div class="hero-metrics">
+              <div class="hm"><b>500k – 5tr</b><span>Báo giá trọn gói, không ẩn phí</span></div>
+              <div class="hm"><b>2 – 7 ngày</b><span>Có bản chạy thật xem trực tiếp</span></div>
+              <div class="hm"><b>&lt; 1 giây</b><span>Tốc độ tải siêu nhanh, chuẩn SEO</span></div>
+              <div class="hm"><b>100% Code</b><span>Bàn giao mã nguồn &amp; bảo hành</span></div>
+            </div>
+            <div class="hero-sectors">
+              <span>🌿 Spa · Thẩm mỹ</span>
+              <span>🍽️ Nhà hàng · Quán ăn</span>
+              <span>💊 Hiệu thuốc GPP</span>
+              <span>📊 Quản lý POS · Kho</span>
+              <span>🛍️ Shop bán hàng</span>
+              <span>🏢 Công ty · BĐS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DẢI CHỌN NHANH THEO NGÀNH -->
+      <div class="sector-strip" aria-label="Bấm xem nhanh mẫu theo ngành nghề">
+        <div class="sector-item open-demo" data-demo="spa"><span class="si">🌿</span><div><b>Spa &amp; Thẩm Mỹ</b><span>Đặt lịch · Liệu trình</span></div></div>
+        <div class="sector-item open-demo" data-demo="restaurant"><span class="si">🍽️</span><div><b>Nhà Hàng · Quán Ăn</b><span>Menu QR · Đặt bàn</span></div></div>
+        <div class="sector-item open-demo" data-demo="pharmacy"><span class="si">💊</span><div><b>Hiệu Thuốc GPP</b><span>Tra thuốc · Gửi toa</span></div></div>
+        <div class="sector-item open-demo" data-demo="erp"><span class="si">📊</span><div><b>Quản Lý Kinh Doanh</b><span>POS · Kho · Doanh thu</span></div></div>
+        <div class="sector-item open-demo" data-demo="shop"><span class="si">🛍️</span><div><b>Shop &amp; Showroom</b><span>Giỏ hàng · Chốt đơn</span></div></div>
+        <div class="sector-item open-demo" data-demo="company"><span class="si">🏢</span><div><b>Doanh Nghiệp 500k</b><span>Hồ sơ năng lực · Báo giá</span></div></div>
+      </div>
+
+      <!-- KHO 6 MẪU WEB DOANH NGHIỆP TƯƠNG TÁC -->
+      <h2 class="sub-title" id="mau-web">6 Kiểu Mẫu Website Doanh Nghiệp (Bấm Trải Nghiệm Thật)</h2>
+      <hr class="section-line" />
+      <p class="intro-text">Đừng chỉ xem ảnh tĩnh — bấm <strong>«Xem demo trực tiếp»</strong> để tự tay thử đặt lịch Spa, gọi món Nhà hàng, tra cứu thuốc ở Hiệu thuốc hay tạo hóa đơn &amp; kiểm kho trên Web Quản Lý Kinh Doanh. Có sẵn nút chuyển <strong>Máy tính / Tablet / Điện thoại</strong>.</p>
+
+      <div class="filter-bar" role="tablist" aria-label="Lọc mẫu web theo nhóm">
+        <button class="filter-btn active" type="button" data-filter="all">✨ Tất cả (6 mẫu)</button>
+        <button class="filter-btn" type="button" data-filter="service">🌿 Dịch vụ (Spa · Nhà hàng)</button>
+        <button class="filter-btn" type="button" data-filter="retail">💊 Bán lẻ (Hiệu thuốc · Shop)</button>
+        <button class="filter-btn" type="button" data-filter="manage">📊 Quản lý kinh doanh · Doanh nghiệp</button>
+      </div>
+
+      <div class="demo-grid" id="demo-grid">
+        <!-- Mẫu 1: Spa -->
+        <article class="demo-card" data-cat="service">
+          <div class="demo-thumb open-demo" data-demo="spa">
+            <span class="demo-price-badge">2.500.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#0f352b 0%,#1d5948 58%,#2f7d67 100%);color:#f3faf6;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <b>🌿 LỤA SPA &amp; CLINIC</b><span style="color:#f5d57a;">★ 4.9 (640 đánh giá)</span>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:800;">Chăm Sóc Da &amp; Trị Liệu Thảo Mộc</div>
+                <div style="font-size:11px;opacity:.88;margin-top:3px;">Đặt lịch chọn chuyên viên · Bảng giá liệu trình công khai</div>
+              </div>
+              <div style="display:flex;gap:6px;justify-content:center;">
+                <span style="background:#e6c25b;color:#102921;font-size:10px;font-weight:800;padding:4px 11px;border-radius:99px;">📅 Đặt lịch giảm 30%</span>
+                <span style="background:rgba(255,255,255,.16);font-size:10px;padding:4px 11px;border-radius:99px;">Bảng giá liệu trình</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Spa · Thẩm Mỹ Viện · Salon</span>
+            <h3>1. Website Spa, Thẩm Mỹ &amp; Đặt Lịch Hẹn</h3>
+            <p>Tông xanh ngọc lục bảo – vàng champagne sang trọng, giúp khách xem bảng giá minh bạch, chọn kỹ thuật viên và đặt lịch hẹn giữ suất 24/7.</p>
+            <ul class="demo-specs">
+              <li>Bảng giá phân nhóm: Chăm sóc da, Gội đầu dưỡng sinh, Body</li>
+              <li>Form đặt lịch chọn ngày, khung giờ, cơ sở &amp; chuyên viên</li>
+              <li>Tự hiện mã ưu đãi khách mới &amp; kết nối Zalo/Hotline</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="spa">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 1: Website Spa &amp; Thẩm Mỹ (2.500.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mẫu 2: Nhà hàng -->
+        <article class="demo-card" data-cat="service">
+          <div class="demo-thumb open-demo" data-demo="restaurant">
+            <span class="demo-price-badge">1.500.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#2a120a 0%,#592412 58%,#8c3b19 100%);color:#fff7ed;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <b>🍽️ NHÀ HÀNG BẾP VIỆT</b><span style="color:#fdba74;">Menu QR · Đặt bàn</span>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:800;">Ẩm Thực Việt &amp; Tiệc Gia Đình</div>
+                <div style="font-size:11px;opacity:.88;margin-top:3px;">Quét QR gọi món tại bàn · Tự cộng tạm tính · Đặt phòng VIP</div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="background:rgba(255,247,237,.14);border-radius:8px;padding:5px;text-align:center;font-size:10px;">🍲 Lẩu Riêu<br><b>320k</b></div>
+                <div style="background:rgba(255,247,237,.14);border-radius:8px;padding:5px;text-align:center;font-size:10px;">🍗 Gà Nướng<br><b>245k</b></div>
+                <div style="background:rgba(255,247,237,.14);border-radius:8px;padding:5px;text-align:center;font-size:10px;">🦐 Tôm Sốt<br><b>280k</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Nhà Hàng · Quán Ăn · Quán Cà Phê</span>
+            <h3>2. Website Nhà Hàng, Menu QR &amp; Đặt Bàn</h3>
+            <p>Khách quét mã QR ngay trên bàn hoặc truy cập từ Facebook/Google Maps để xem món theo nhóm, chọn món tính hóa đơn tạm và đặt bàn tiệc.</p>
+            <ul class="demo-specs">
+              <li>Lọc món theo nhóm: Khai vị, Món chính, Lẩu – Nướng, Đồ uống</li>
+              <li>Giỏ gọi món tạm tính có tăng/giảm số lượng gửi thẳng xuống bếp</li>
+              <li>Form đặt bàn theo số khách, giờ đến &amp; chọn khu vực phòng VIP</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="restaurant">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 2: Website Nhà Hàng &amp; Menu QR (1.500.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mẫu 3: Hiệu thuốc GPP -->
+        <article class="demo-card" data-cat="retail">
+          <div class="demo-thumb open-demo" data-demo="pharmacy">
+            <span class="demo-price-badge">2.200.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#0c4a6e 0%,#0284c7 58%,#38bdf8 100%);color:#f0f9ff;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <b>💊 NHÀ THUỐC AN TÂM GPP</b><span style="background:rgba(255,255,255,.2);padding:1px 7px;border-radius:99px;">Chuẩn Bộ Y Tế</span>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:16px;font-weight:800;">Tra Cứu Thuốc &amp; Dược Sĩ Tư Vấn 24/7</div>
+                <div style="font-size:11px;opacity:.92;margin-top:3px;">Gửi đơn thuốc nhận báo giá · Giao hỏa tốc 2 giờ tận nhà</div>
+              </div>
+              <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;">
+                <span style="background:#fff;color:#0369a1;font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px;">📋 Gửi toa thuốc ngay</span>
+                <span style="background:rgba(255,255,255,.2);font-size:10px;padding:4px 10px;border-radius:99px;">🔍 Tìm theo triệu chứng</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Hiệu Thuốc GPP · Phòng Khám · Thiết Bị Y Tế</span>
+            <h3>3. Website Hiệu Thuốc GPP &amp; Tư Vấn Toa</h3>
+            <p>Giao diện y tế chuẩn mực, tạo độ tin cậy tuyệt đối: tìm kiếm thuốc/TPCN theo nhóm triệu chứng, đặt mua giao nhanh và gửi toa thuốc cho dược sĩ tư vấn.</p>
+            <ul class="demo-specs">
+              <li>Tìm nhanh theo tên thuốc hoặc nhóm: Cảm cúm, Tiêu hóa, Vitamin, Mẹ &amp; Bé</li>
+              <li>Khung «Gửi đơn thuốc / triệu chứng» để dược sĩ gọi lại báo giá</li>
+              <li>Giỏ hàng giao nhanh 2h + nhãn phân biệt thuốc kê đơn / không kê đơn</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="pharmacy">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 3: Website Hiệu Thuốc Chuẩn GPP (2.200.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mẫu 4: Web Quản Lý Kinh Doanh POS / Kho / Doanh thu -->
+        <article class="demo-card" data-cat="manage">
+          <div class="demo-thumb open-demo" data-demo="erp">
+            <span class="demo-price-badge">5.000.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 58%,#1e3a5f 100%);color:#f8fafc;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <b style="color:#38bdf8;">📊 BIZFLOW POS &amp; KHO</b><span style="color:#4ade80;">● Online Realtime</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);border-radius:8px;padding:6px;">
+                  <div style="font-size:9px;color:#94a3b8;">Doanh thu hôm nay</div>
+                  <div style="font-size:12px;font-weight:800;color:#38bdf8;">18,45tr</div>
+                </div>
+                <div style="background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:8px;padding:6px;">
+                  <div style="font-size:9px;color:#94a3b8;">Đơn hoàn thành</div>
+                  <div style="font-size:12px;font-weight:800;color:#4ade80;">46 đơn</div>
+                </div>
+                <div style="background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:6px;">
+                  <div style="font-size:9px;color:#94a3b8;">Sắp hết kho</div>
+                  <div style="font-size:12px;font-weight:800;color:#fbbf24;">3 mã</div>
+                </div>
+              </div>
+              <div style="font-size:10px;color:#cbd5e1;display:flex;justify-content:space-between;">
+                <span>🧾 Tạo đơn POS tự trừ kho</span><span>👥 Quản lý khách &amp; công nợ</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Quản Lý Cửa Hàng · Mini ERP · Bán Hàng POS</span>
+            <h3>4. Web Quản Lý Kinh Doanh (POS · Kho · Doanh Thu)</h3>
+            <p>Phần mềm chạy ngay trên trình duyệt &amp; điện thoại dành cho chủ shop, nhà thuốc, spa, quán ăn: theo dõi doanh thu, tồn kho, tạo hóa đơn tự trừ kho và quản lý khách hàng.</p>
+            <ul class="demo-specs">
+              <li>Báo cáo doanh thu, lợi nhuận, số đơn hàng theo ngày trực quan</li>
+              <li>Màn hình bán hàng POS: chọn hàng → xuất hóa đơn → tự động trừ tồn kho</li>
+              <li>Cảnh báo đỏ tự động khi hàng sắp hết + thêm mới / nhập kho nhanh</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="erp">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 4: Web Quản Lý Kinh Doanh POS &amp; Kho (5.000.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mẫu 5: Shop / Showroom bán hàng -->
+        <article class="demo-card" data-cat="retail">
+          <div class="demo-thumb open-demo" data-demo="shop">
+            <span class="demo-price-badge">3.000.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#fff1ec 0%,#ffd8cc 55%,#ffc1ae 100%);color:#3b1f18;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+                <span>🛍️ AURA HOME &amp; LIVING</span><span>Giỏ hàng · Voucher</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:8px;align-items:center;">
+                <div>
+                  <div style="font-size:15px;font-weight:800;line-height:1.2;">Showroom Mỹ Phẩm &amp; Gia Dụng Cao Cấp</div>
+                  <div style="font-size:10px;color:#7a4438;margin-top:3px;">Lọc giá · Mã giảm giá · Chốt đơn 1 chạm</div>
+                </div>
+                <div style="background:#fff;border-radius:10px;padding:7px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.08);">
+                  <div style="font-size:20px;">🧴</div>
+                  <div style="font-size:10px;font-weight:700;">Serum Phục Hồi</div>
+                  <div style="font-size:10px;color:#d9480f;font-weight:800;">490.000₫</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <span style="background:#3b1f18;color:#fff;font-size:9px;padding:3px 8px;border-radius:99px;">Chăm sóc da</span>
+                <span style="background:#fff;font-size:9px;padding:3px 8px;border-radius:99px;">Gia dụng</span>
+                <span style="background:#fff;font-size:9px;padding:3px 8px;border-radius:99px;">Combo tiết kiệm</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Shop Bán Hàng · Mỹ Phẩm · Nội Thất · Điện Máy</span>
+            <h3>5. Website Bán Hàng Chuyên Nghiệp &amp; Mã Giảm Giá</h3>
+            <p>Cửa hàng trực tuyến tối ưu tỷ lệ chốt đơn: tìm kiếm sản phẩm, lọc theo danh mục, giỏ hàng kéo ngang có áp mã giảm giá và tạo đơn chuyển thẳng về Zalo/Telegram.</p>
+            <ul class="demo-specs">
+              <li>Tìm kiếm nhanh + lọc theo ngành hàng và giá bán</li>
+              <li>Giỏ hàng sống có tăng/giảm số lượng &amp; áp mã giảm giá (thử mã GIAM10)</li>
+              <li>Tối ưu ảnh hiển thị và nút chốt đơn trên màn hình điện thoại</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="shop">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 5: Website Bán Hàng Chuyên Nghiệp (3.000.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mẫu 6: Doanh nghiệp cơ bản 500k -->
+        <article class="demo-card" data-cat="manage">
+          <div class="demo-thumb open-demo" data-demo="company">
+            <span class="demo-price-badge">500.000₫</span>
+            <span class="demo-live-badge">▶ Bấm thử trực tiếp</span>
+            <div class="demo-thumb-inner" style="background:linear-gradient(135deg,#172554 0%,#1e3a8a 58%,#2563eb 100%);color:#eff6ff;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;">
+                <b style="color:#fde047;">🏢 NAM VIỆT TECH</b><span>Hồ sơ doanh nghiệp</span>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:16px;font-weight:800;">Giới Thiệu Công Ty &amp; Nhận Báo Giá Nhanh</div>
+                <div style="font-size:11px;opacity:.9;margin-top:3px;">Năng lực · Dự án tiêu biểu · Bản đồ &amp; Form liên hệ</div>
+              </div>
+              <div style="display:flex;gap:6px;justify-content:center;">
+                <span style="background:#fde047;color:#172554;font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px;">📩 Yêu cầu báo giá</span>
+                <span style="background:rgba(255,255,255,.16);font-size:10px;padding:4px 10px;border-radius:99px;">Gói tiết kiệm 500k</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-sector">Công Ty · Dịch Vụ Kỹ Thuật · Khởi Nghiệp</span>
+            <h3>6. Landing Page Doanh Nghiệp &amp; Hồ Sơ Năng Lực</h3>
+            <p>Giải pháp tiết kiệm nhất để doanh nghiệp, xưởng sản xuất, đội thợ hoặc đại lý có ngay bộ mặt chuyên nghiệp chạy quảng cáo Facebook/Google Ads.</p>
+            <ul class="demo-specs">
+              <li>Trình bày dịch vụ cốt lõi, con số uy tín, dự án đã triển khai</li>
+              <li>Biểu mẫu nhận yêu cầu báo giá nhanh + nút gọi điện &amp; chỉ đường</li>
+              <li>Nhẹ, mở tức thì, hoàn thiện trong 1 – 2 ngày, 0đ phí hosting</li>
+            </ul>
+            <div class="demo-actions">
+              <button class="btn open-demo" type="button" data-demo="company">👀 Xem demo trực tiếp</button>
+              <button class="btn ghost order-btn" type="button" data-plan="Mẫu 6: Landing Page Doanh Nghiệp (500.000₫)">💬 Chọn làm mẫu này</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- BẢNG GIÁ CHI TIẾT -->
+      <h2 class="sub-title" id="bang-gia">Bảng Giá Minh Bạch &amp; Chi Tiết Hạng Mục</h2>
+      <hr class="section-line" />
+      <p class="intro-text">Bốn mức gói thiết kế rõ ràng từ <strong>500.000₫ đến 5.000.000₫</strong> — phù hợp từ hộ kinh doanh nhỏ mới mở cho đến doanh nghiệp cần hệ thống quản lý bán hàng và kho vận riêng.</p>
+
+      <div class="pricing-grid">
+        <article class="tier-card">
+          <div class="tier-name">🌱 Gói Khởi Đầu</div>
+          <div class="tier-price">500.000₫ <span>/ trọn gói</span></div>
+          <p class="tier-fit">Hợp cho doanh nghiệp nhỏ, dịch vụ địa phương, cá nhân cần 1 trang giới thiệu &amp; chạy quảng cáo ra khách.</p>
+          <ul class="tier-list">
+            <li>1 trang Landing Page thiết kế theo màu thương hiệu</li>
+            <li>Hiển thị chuẩn điện thoại, máy tính bảng &amp; PC</li>
+            <li>Nút gọi nhanh, Zalo, Telegram, Facebook &amp; bản đồ</li>
+            <li>Form nhận thông tin khách hàng / yêu cầu báo giá</li>
+            <li>Hướng dẫn chạy hosting miễn phí 0đ trọn đời</li>
+          </ul>
+          <div class="tier-time">⏱️ Hoàn thiện: 1 – 2 ngày · Bảo hành 3 tháng</div>
+          <button class="btn ghost order-btn" type="button" data-plan="Gói Khởi Đầu (500.000₫)">💬 Đặt gói 500.000₫</button>
+        </article>
+
+        <article class="tier-card featured">
+          <span class="tier-badge">🔥 Khách chọn nhiều nhất</span>
+          <div class="tier-name">🏪 Gói Kinh Doanh</div>
+          <div class="tier-price">1.500.000₫ <span>/ trọn gói</span></div>
+          <p class="tier-fit">Lý tưởng cho Nhà hàng, Quán cà phê, Hiệu thuốc nhỏ, Spa mini cần bảng giá/menu và khách đặt lịch online.</p>
+          <ul class="tier-list">
+            <li>Thiết kế chuyên sâu 3 – 5 mục/trang con rõ ràng</li>
+            <li>Menu QR phân loại món / bảng giá dịch vụ / tra cứu</li>
+            <li>Đặt bàn, đặt lịch hẹn hoặc giỏ gọi món tạm tính</li>
+            <li>Tạo mã QR chuyển khoản &amp; dẫn đơn về Zalo/Telegram</li>
+            <li>Tối ưu SEO Google cơ bản + hỗ trợ gắn tên miền riêng</li>
+          </ul>
+          <div class="tier-time">⏱️ Hoàn thiện: 2 – 4 ngày · Bảo hành 6 tháng</div>
+          <button class="btn order-btn" type="button" data-plan="Gói Kinh Doanh (1.500.000₫)">💬 Đặt gói 1.500.000₫</button>
+        </article>
+
+        <article class="tier-card">
+          <div class="tier-name">🏢 Gói Doanh Nghiệp Pro</div>
+          <div class="tier-price">3.000.000₫ <span>/ trọn gói</span></div>
+          <p class="tier-fit">Dành cho Spa lớn, Hiệu thuốc GPP, Showroom, Công ty bán hàng cần giỏ hàng sống, lọc tìm kiếm &amp; SEO mạnh.</p>
+          <ul class="tier-list">
+            <li>Website đa trang chuẩn nhận diện thương hiệu cao cấp</li>
+            <li>Tìm kiếm, lọc sản phẩm/dịch vụ, giỏ hàng &amp; mã giảm giá</li>
+            <li>Form gửi toa thuốc / chọn chuyên viên / tính dự toán</li>
+            <li>Chuẩn SEO nâng cao (Schema, OpenGraph, tốc độ 95+)</li>
+            <li>Hướng dẫn quay video cách tự thêm sản phẩm &amp; sửa giá</li>
+          </ul>
+          <div class="tier-time">⏱️ Hoàn thiện: 4 – 6 ngày · Bảo hành 9 tháng</div>
+          <button class="btn ghost order-btn" type="button" data-plan="Gói Doanh Nghiệp Pro (3.000.000₫)">💬 Đặt gói 3.000.000₫</button>
+        </article>
+
+        <article class="tier-card">
+          <span class="tier-badge" style="background:#3b2314;">👑 Quản lý &amp; Web App</span>
+          <div class="tier-name">🚀 Gói Quản Lý Kinh Doanh</div>
+          <div class="tier-price">5.000.000₫ <span>/ trọn gói</span></div>
+          <p class="tier-fit">Dành cho doanh nghiệp muốn Web quản lý bán hàng POS, tồn kho, doanh thu, công nợ, đăng nhập nhân viên hoặc tích hợp AI.</p>
+          <ul class="tier-list">
+            <li>Hệ thống Web App quản trị (POS, Kho hàng, Doanh thu, Khách hàng)</li>
+            <li>Đăng nhập bảo mật phân quyền (Chủ shop / Nhân viên / Google OAuth)</li>
+            <li>Tích hợp lưu dữ liệu đám mây (Cloudflare / Supabase / Google Sheets)</li>
+            <li>Xuất hóa đơn, cảnh báo hết hàng &amp; báo cáo tự động gửi Telegram</li>
+            <li>Thiết kế theo đúng quy trình vận hành thực tế của cơ sở</li>
+          </ul>
+          <div class="tier-time">⏱️ Hoàn thiện: 5 – 10 ngày · Bảo hành 12 tháng</div>
+          <button class="btn dark order-btn" type="button" data-plan="Gói Quản Lý Kinh Doanh / Web App (5.000.000₫)">💬 Đặt gói 5.000.000₫</button>
+        </article>
+      </div>
+
+      <!-- BẢNG SO SÁNH CHI TIẾT -->
+      <div class="compare-wrap" aria-label="Bảng so sánh chi tiết các gói làm web">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Hạng mục bàn giao chi tiết</th>
+              <th>Khởi Đầu<br>500k</th>
+              <th>Kinh Doanh<br>1.5 triệu</th>
+              <th>Doanh Nghiệp<br>3 triệu</th>
+              <th>Quản Lý Pro<br>5 triệu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Giao diện chuẩn Điện thoại &amp; PC (Responsive)</td><td class="ck">✔</td><td class="ck">✔</td><td class="ck">✔</td><td class="ck">✔</td></tr>
+            <tr><td>Bàn giao 100% mã nguồn sạch, không khóa thuê bao</td><td class="ck">✔</td><td class="ck">✔</td><td class="ck">✔</td><td class="ck">✔</td></tr>
+            <tr><td>Gắn tên miền riêng (.com / .vn) &amp; chứng chỉ HTTPS</td><td>Hướng dẫn</td><td class="ck">✔ Hỗ trợ gắn</td><td class="ck">✔ Trọn gói</td><td class="ck">✔ Trọn gói</td></tr>
+            <tr><td>Menu QR / Bảng giá dịch vụ / Đặt bàn – Đặt lịch</td><td class="no">—</td><td class="ck">✔</td><td class="ck">✔ Nâng cao</td><td class="ck">✔ Tự động hóa</td></tr>
+            <tr><td>Tìm kiếm, lọc sản phẩm, Giỏ hàng &amp; Mã giảm giá</td><td class="no">—</td><td>Cơ bản</td><td class="ck">✔ Đầy đủ</td><td class="ck">✔ Kết nối kho</td></tr>
+            <tr><td>Quản lý POS, tồn kho, doanh thu, đăng nhập phân quyền</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="ck">✔ Thiết kế riêng</td></tr>
+            <tr><td>Tích hợp AI Chatbot / Thông báo đơn Telegram tự động</td><td class="no">—</td><td>Nút dẫn link</td><td>Chatbot kịch bản</td><td class="ck">✔ API &amp; Bot thật</td></tr>
+            <tr><td>Số lần chỉnh sửa giao diện trước khi bàn giao</td><td>2 lần</td><td>4 lần</td><td>Tới khi ưng ý</td><td>Tới khi ưng ý</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BỘ CHỌN KIỂU MẪU & ƯỚC TÍNH GIÁ -->
+      <div class="builder" id="tu-chon" aria-label="Chọn kiểu mẫu và ước tính chi phí">
+        <h3>🎨 Chọn Kiểu Mẫu &amp; Tự Ước Tính Chi Phí Web Của Bạn</h3>
+        <p>Chọn nhanh ngành nghề, phong cách giao diện và tính năng cần có — hệ thống tự tính giá minh bạch để bạn gửi cho Ánh tư vấn ngay:</p>
+
+        <div class="b-step-lbl">Bước 1: Chọn ngành nghề kinh doanh</div>
+        <div class="style-grid" id="pick-sector">
+          <button class="style-opt active" type="button" data-val="Spa / Thẩm mỹ viện"><b>🌿 Spa &amp; Thẩm Mỹ</b><span>Đặt lịch, liệu trình, ưu đãi</span></button>
+          <button class="style-opt" type="button" data-val="Nhà hàng / Quán ăn / Cà phê"><b>🍽️ Nhà Hàng · Cà Phê</b><span>Menu QR, đặt bàn, gọi món</span></button>
+          <button class="style-opt" type="button" data-val="Hiệu thuốc GPP / Phòng khám"><b>💊 Hiệu Thuốc · Phòng Khám</b><span>Tra cứu thuốc, gửi toa tư vấn</span></button>
+          <button class="style-opt" type="button" data-val="Web quản lý bán hàng / Kho / Doanh thu"><b>📊 Quản Lý Kinh Doanh</b><span>POS, kho, doanh thu, nhân sự</span></button>
+          <button class="style-opt" type="button" data-val="Shop bán hàng / Doanh nghiệp khác"><b>🛍️ Shop / Doanh Nghiệp</b><span>Giới thiệu, bán hàng, báo giá</span></button>
+        </div>
+
+        <div class="b-step-lbl">Bước 2: Chọn phong cách giao diện bạn thích</div>
+        <div class="style-grid" id="pick-style">
+          <button class="style-opt active" type="button" data-val="Sang trọng &amp; Tối giản (Trắng / Vàng đồng / Xanh ngọc)"><b>✨ Sang Trọng · Tối Giản</b><span>Hợp Spa, Phòng khám, Mỹ phẩm</span></button>
+          <button class="style-opt" type="button" data-val="Ấm áp &amp; Gần gũi (Kem / Nâu / Cam đất)"><b>🏮 Ấm Áp · Gần Gũi</b><span>Hợp Nhà hàng, Cà phê, Đặc sản</span></button>
+          <button class="style-opt" type="button" data-val="Sạch sẽ &amp; Tin cậy (Xanh dương / Trắng chuẩn y tế)"><b>💙 Y Tế · Chuẩn Mực</b><span>Hợp Hiệu thuốc, Công ty, Nha khoa</span></button>
+          <button class="style-opt" type="button" data-val="Hiện đại Công nghệ (Dark Mode / Dashboard)"><b>⚡ Công Nghệ · Dashboard</b><span>Hợp Web quản lý POS, Kho, AI</span></button>
+        </div>
+
+        <div class="b-step-lbl">Bước 3: Tích chọn các tính năng cần có</div>
+        <div class="est-options" id="est-options">
+          <label class="est-opt checked"><input type="checkbox" value="500000" checked disabled /><span>Giao diện chuẩn di động &amp; PC</span><small>500k</small></label>
+          <label class="est-opt"><input type="checkbox" value="500000" data-name="Nhiều trang con &amp; Chuẩn SEO" /><span>Đa trang con (Giới thiệu, Bảng giá, Tin tức SEO)</span><small>+500k</small></label>
+          <label class="est-opt"><input type="checkbox" value="700000" data-name="Menu QR / Đặt lịch / Đặt bàn" /><span>Menu QR, Đặt bàn hoặc Đặt lịch hẹn tự động</span><small>+700k</small></label>
+          <label class="est-opt"><input type="checkbox" value="800000" data-name="Giỏ hàng &amp; Lọc sản phẩm" /><span>Tìm kiếm, lọc sản phẩm, Giỏ hàng &amp; Mã giảm giá</span><small>+800k</small></label>
+          <label class="est-opt"><input type="checkbox" value="500000" data-name="Gửi toa thuốc / Form báo giá thông minh" /><span>Form gửi toa thuốc / Chọn chuyên viên / Tính giá</span><small>+500k</small></label>
+          <label class="est-opt"><input type="checkbox" value="1200000" data-name="Quản lý tồn kho &amp; POS tạo hóa đơn" /><span>Hệ thống POS tạo hóa đơn &amp; Quản lý tồn kho</span><small>+1.2tr</small></label>
+          <label class="est-opt"><input type="checkbox" value="800000" data-name="Đăng nhập phân quyền &amp; Báo cáo doanh thu" /><span>Đăng nhập nhân viên, lưu dữ liệu &amp; báo cáo Telegram</span><small>+800k</small></label>
+        </div>
+
+        <div class="est-result">
+          <div class="est-price-box">
+            <div class="lbl">Chi phí dự kiến trọn gói (tối đa 5 triệu):</div>
+            <div class="val" id="est-total">500.000₫</div>
+            <div class="rec" id="est-rec">Gợi ý phù hợp: Gói Khởi Đầu</div>
+          </div>
+          <button class="btn" id="est-send" type="button">💬 Gửi bản chọn mẫu này cho Ánh qua Telegram</button>
+        </div>
+      </div>
+
+      <!-- QUY TRÌNH 4 BƯỚC -->
+      <h2 class="sub-title">Quy Trình Làm Việc Rõ Ràng &amp; An Tâm</h2>
+      <hr class="section-line" />
+      <div class="process-grid">
+        <div class="proc-card">
+          <div class="proc-num">1</div>
+          <h3>Tư vấn &amp; chọn mẫu</h3>
+          <p>Bạn gửi ngành nghề, mẫu demo bạn ưng (hoặc link web đối thủ bạn thích). Ánh tư vấn đúng cấu trúc giúp dễ chốt khách nhất.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-num">2</div>
+          <h3>Báo giá &amp; chốt hạng mục</h3>
+          <p>Ghi rõ từng tính năng bàn giao, thời gian xong và tổng chi phí trọn gói. Cọc trước 40% để Ánh bắt tay dựng giao diện ngay.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-num">3</div>
+          <h3>Dùng thử bản chạy thật</h3>
+          <p>Ánh gửi link chạy thật trên mạng để bạn bấm thử trực tiếp trên điện thoại, duyệt từng câu chữ, hình ảnh và tinh chỉnh tới khi hài lòng.</p>
+        </div>
+        <div class="proc-card">
+          <div class="proc-num">4</div>
+          <h3>Bàn giao &amp; đồng hành</h3>
+          <p>Gắn tên miền chính chủ, bàn giao 100% mã nguồn, hướng dẫn sử dụng chi tiết và bảo hành kỹ thuật dài hạn 3 – 12 tháng.</p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <h2 class="sub-title">Câu Hỏi Thường Gặp Từ Khách Hàng Doanh Nghiệp</h2>
+      <hr class="section-line" />
+      <div class="faq-list">
+        <details>
+          <summary>Mình có phải đóng phí duy trì hàng tháng cho Ánh không?</summary>
+          <p><strong>Không.</strong> Bạn chỉ thanh toán một lần đúng giá gói. Với web giới thiệu / spa / nhà hàng / hiệu thuốc dạng tĩnh hoặc kết nối Cloudflare/Supabase gói miễn phí, phí máy chủ gần như <strong>0₫/tháng</strong>. Bạn chỉ tốn khoảng 250k – 350k/năm để mua tên miền chính chủ (.com / .vn) đứng tên doanh nghiệp bạn.</p>
+        </details>
+        <details>
+          <summary>Web quản lý kinh doanh (POS / Kho / Doanh thu) có lưu dữ liệu thật khi tắt máy không?</summary>
+          <p><strong>Có!</strong> Ở gói 5 triệu (Web Quản Lý Kinh Doanh), Ánh kết nối cơ sở dữ liệu đám mây thật (Supabase / Cloudflare D1 / Google Sheets theo nhu cầu) kèm tài khoản đăng nhập riêng cho chủ và nhân viên — mở trên điện thoại hay máy tính đều đồng bộ tức thời.</p>
+        </details>
+        <details>
+          <summary>Cơ sở mình chưa có logo hay ảnh sản phẩm đẹp thì sao?</summary>
+          <p>Ánh hỗ trợ thiết kế bộ màu nhận diện cơ bản, viết lại nội dung giới thiệu chuẩn bán hàng và dùng AI xử lý làm nét hình ảnh sản phẩm/không gian quán đồng bộ cho bạn.</p>
+        </details>
+        <details>
+          <summary>Sau này kinh doanh lớn hơn mình muốn thêm tính năng có nâng cấp được không?</summary>
+          <p>Hoàn toàn được. Mã nguồn được viết gọn gàng, sạch sẽ và bàn giao toàn bộ cho bạn nên bất cứ lúc nào cần mở rộng thêm chi nhánh, thêm tính năng mới đều nâng cấp tiếp dễ dàng mà không phải đập đi làm lại.</p>
+        </details>
+      </div>
+
+      <!-- CTA CUỐI TRANG -->
+      <div class="cta-box">
+        <h2>Cần Tư Vấn Mẫu Web Hợp Nhất Cho Cơ Sở Của Bạn?</h2>
+        <p>Nhắn trực tiếp cho Ánh qua Telegram hoặc Facebook — gửi ngành nghề của bạn, Ánh lên phương án giao diện &amp; báo giá chi tiết miễn phí ngay trong ngày!</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn" href="https://t.me/Anhbin1" target="_blank" rel="noopener">💬 Nhắn Telegram tư vấn (@Anhbin1)</a>
+          <a class="btn ghost" href="https://facebook.com/bin197" target="_blank" rel="noopener">📘 Nhắn qua Facebook Ánh</a>
+          <a class="btn ghost" href="index.html#tools-free">🎁 Về kho Skill AI miễn phí</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL XEM DEMO TRỰC TIẾP -->
+    <div class="preview-overlay" id="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <div class="preview-title-wrap">
+            <strong id="pv-title">Xem trước mẫu web</strong>
+            <span id="pv-price">1.500.000₫</span>
+          </div>
+          <div class="vp-switch" aria-label="Đổi kích thước màn hình">
+            <button class="vp-btn active" type="button" data-vp="desktop">🖥️ Máy tính</button>
+            <button class="vp-btn" type="button" data-vp="tablet">📱 Tablet</button>
+            <button class="vp-btn" type="button" data-vp="mobile">📲 Điện thoại</button>
+          </div>
+          <div class="preview-bar-right">
+            <button class="btn small" id="pv-order" type="button">💬 Đặt làm mẫu này</button>
+            <button class="preview-close" id="pv-close" type="button" aria-label="Đóng bản xem trước">✕</button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <iframe class="preview-frame" id="pv-frame" title="Bản xem trước mẫu website" sandbox="allow-scripts allow-forms"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site">
+      <div class="links">
+        <a href="index.html">Trang chủ Skill AI Miễn Phí</a>
+        <a href="https://www.youtube.com/@TiKnowsAll" target="_blank" rel="noopener">Ti Knows All</a>
+        <a href="https://www.youtube.com/@HoSoMatVu07" target="_blank" rel="noopener">Hồ Sơ Mật Vụ</a>
+        <a href="https://www.youtube.com/@OanhTinTuc" target="_blank" rel="noopener">Oanh Tin Tức</a>
+        <a href="https://facebook.com/bin197" target="_blank" rel="noopener">Facebook Ánh</a>
+        <a href="privacy.html">Chính sách riêng tư</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+      </div>
+      <p>© 2026 Skill AI Miễn Phí · Dịch vụ Xây dựng Website Doanh Nghiệp (500k – 5 triệu) bởi Ánh. 🏮</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var TG_BASE = "https://t.me/Anhbin1";
+        var toast = document.getElementById("toast"), toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+        }
+        function copyAndOpenTelegram(msg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).catch(function () {});
+          }
+          showToast("Đã sao chép yêu cầu & mở Telegram của Ánh (@Anhbin1) — bạn chỉ cần bấm gửi nhé!");
+          window.open(TG_BASE + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        }
+
+        document.querySelectorAll(".order-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var plan = btn.getAttribute("data-plan") || "Thiết kế Website Doanh Nghiệp";
+            copyAndOpenTelegram("Chào Ánh, mình từ khamphaai.com muốn tư vấn làm web: " + plan);
+          });
+        });
+
+        /* ---------- bộ chọn kiểu mẫu & ước tính giá ---------- */
+        var chosenSector = "Spa / Thẩm mỹ viện";
+        var chosenStyle = "Sang trọng & Tối giản (Trắng / Vàng đồng / Xanh ngọc)";
+        document.querySelectorAll("#pick-sector .style-opt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("#pick-sector .style-opt").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            chosenSector = b.getAttribute("data-val");
+          });
+        });
+        document.querySelectorAll("#pick-style .style-opt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll("#pick-style .style-opt").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            chosenStyle = b.getAttribute("data-val");
+          });
+        });
+
+        var estBoxes = Array.prototype.slice.call(document.querySelectorAll("#est-options input[type='checkbox']"));
+        var estTotalEl = document.getElementById("est-total");
+        var estRecEl = document.getElementById("est-rec");
+        var currentEstPrice = 500000;
+        var currentEstItems = [];
+        function recalcEst() {
+          var total = 0;
+          currentEstItems = [];
+          estBoxes.forEach(function (cb) {
+            cb.parentElement.classList.toggle("checked", cb.checked);
+            if (cb.checked) {
+              total += parseInt(cb.value, 10);
+              var n = cb.getAttribute("data-name");
+              if (n) currentEstItems.push(n);
+            }
+          });
+          if (total > 5000000) total = 5000000;
+          currentEstPrice = total;
+          estTotalEl.textContent = total.toLocaleString("vi-VN") + "₫";
+          var rec = "Gói Khởi Đầu (500.000₫)";
+          if (total >= 4000000) rec = "Gói Quản Lý Kinh Doanh / Web App Pro (tối đa 5 triệu)";
+          else if (total >= 2400000) rec = "Gói Doanh Nghiệp Pro (khoảng 2.5 – 3 triệu)";
+          else if (total >= 1100000) rec = "Gói Kinh Doanh (khoảng 1.5 – 2 triệu)";
+          estRecEl.textContent = "Gợi ý phù hợp: " + rec;
+        }
+        estBoxes.forEach(function (cb) { cb.addEventListener("change", recalcEst); });
+        recalcEst();
+        document.getElementById("est-send").addEventListener("click", function () {
+          var detail = currentEstItems.length ? currentEstItems.join(", ") : "Landing Page cơ bản";
+          copyAndOpenTelegram("Chào Ánh, mình muốn tư vấn làm web cho ngành: " + chosenSector + " | Phong cách: " + chosenStyle + " | Tính năng: " + detail + " | Dự toán khoảng: " + currentEstPrice.toLocaleString("vi-VN") + "đ.");
+        });
+
+        /* ---------- lọc mẫu web ---------- */
+        var filterBtns = document.querySelectorAll(".filter-btn");
+        var demoCards = document.querySelectorAll(".demo-card");
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var f = btn.getAttribute("data-filter");
+            filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            demoCards.forEach(function (c) {
+              c.classList.toggle("hidden", f !== "all" && c.getAttribute("data-cat") !== f);
+            });
+          });
+        });
+
+        /* ---------- 6 BẢN DEMO DOANH NGHIỆP TƯƠNG TÁC SỐNG ---------- */
+        var DEMOS = {
+          spa: {
+            title: "Mẫu 1: Lụa Spa & Clinic — Bảng Giá & Đặt Lịch Hẹn",
+            price: "2.500.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f4f9f6;color:#12342a;line-height:1.55}header{background:linear-gradient(135deg,#0d2e24,#1d5948);color:#f3faf6;padding:34px 18px;text-align:center}header h1{font-size:1.95rem;margin-bottom:6px}.gold{color:#f0cd6e}.sub{opacity:.9;font-size:.93rem}.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.tab{padding:7px 16px;border-radius:99px;border:1px solid #b8d8cb;background:#fff;color:#12342a;font-weight:700;cursor:pointer}.tab.on{background:#1d5948;color:#fff;border-color:#1d5948}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:26px}.sv{background:#fff;border:1px solid #d5e8df;border-radius:16px;padding:16px;box-shadow:0 6px 16px rgba(13,46,36,.07);display:flex;flex-direction:column;gap:6px}.sv h3{font-size:1.02rem}.sv .meta{font-size:.82rem;color:#4f7a6c;flex:1}.sv .pr{font-weight:900;font-size:1.15rem;color:#1d5948}.sv button{margin-top:6px;padding:9px;border:none;border-radius:99px;background:#1d5948;color:#fff;font-weight:700;cursor:pointer}.box{background:#fff;border:2px solid #c6e2d5;border-radius:18px;padding:22px;box-shadow:0 10px 24px rgba(13,46,36,.09)}.box h2{font-size:1.3rem;margin-bottom:12px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}.form input,.form select{padding:11px;border:1px solid #bcd8cb;border-radius:10px;font:inherit}.submit{grid-column:1/-1;padding:13px;border:none;border-radius:99px;background:linear-gradient(135deg,#1d5948,#2d7a64);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}#ok{margin-top:12px;color:#15803d;font-weight:700;text-align:center}</style></head><body><header><h1>🌿 Lụa Spa <span class="gold">&amp; Aesthetic Clinic</span></h1><p class="sub">Trị liệu da chuẩn y khoa &amp; dưỡng sinh thảo mộc · Mở cửa 8:30 – 21:00</p></header><div class="wrap"><div class="tabs"><button class="tab on" onclick="filt(\'all\',this)">Tất cả dịch vụ</button><button class="tab" onclick="filt(\'da\',this)">✨ Chăm sóc da</button><button class="tab" onclick="filt(\'body\',this)">🪨 Body &amp; Dưỡng sinh</button></div><div class="grid" id="list"></div><div class="box"><h2>📅 Đặt Lịch Hẹn Chọn Chuyên Viên</h2><form class="form" onsubmit="event.preventDefault();document.getElementById(\'ok\').textContent=\'✅ Đã xác nhận lịch hẹn «\'+document.getElementById(\'sv\').value+\'» với \'+document.getElementById(\'st\').value+\'! Lễ tân sẽ nhắn Zalo xác nhận trong 5 phút.\'"><input required placeholder="Họ tên khách hàng"><input required placeholder="Số điện thoại / Zalo"><select id="sv"><option>Gội Đầu Dưỡng Sinh Thảo Dược (249k)</option><option>Phục Hồi Da Chuyên Sâu B5 (490k)</option><option>Trị Liệu Cổ Vai Gáy Đá Nóng (550k)</option><option>Liệu Trình Căng Bóng Collagen (790k)</option></select><select id="st"><option>KTV Minh Thư (5 năm KN)</option><option>KTV Ngọc Ánh (Chuyên da liễu)</option><option>Sắp xếp chuyên viên trống sớm nhất</option></select><input type="date" required><select><option>09:30 Sáng</option><option>14:00 Chiều</option><option>18:30 Tối</option></select><button class="submit" type="submit">Xác Nhận Đặt Lịch (Tặng Voucher Giảm 30%)</button></form><div id="ok"></div></div></div><script>var S=[{c:"body",n:"Gội Đầu Dưỡng Sinh Thảo Dược",m:"60 phút · Nước bồ kết nấu tươi & bấm huyệt thư giãn",p:"249.000₫",v:"Gội Đầu Dưỡng Sinh Thảo Dược (249k)"},{c:"da",n:"Phục Hồi Da Chuyên Sâu B5",m:"75 phút · Điện di lạnh tinh chất & mặt nạ tảo biển",p:"490.000₫",v:"Phục Hồi Da Chuyên Sâu B5 (490k)"},{c:"body",n:"Trị Liệu Cổ Vai Gáy Đá Nóng",m:"90 phút · Đả thông kinh lạc, giảm đau mỏi văn phòng",p:"550.000₫",v:"Trị Liệu Cổ Vai Gáy Đá Nóng (550k)"},{c:"da",n:"Liệu Trình Căng Bóng Collagen",m:"90 phút · Công nghệ ánh sáng sinh học chuẩn Clinic",p:"790.000₫",v:"Liệu Trình Căng Bóng Collagen (790k)"}];function render(c){var h="";S.forEach(function(x){if(c!=="all"&&x.c!==c)return;h+=\'<div class="sv"><h3>\'+x.n+\'</h3><div class="meta">\'+x.m+\'</div><div class="pr">\'+x.p+\'</div><button onclick="pick(\\\'\'+x.v+\'\\\')">Chọn dịch vụ này</button></div>\';});document.getElementById("list").innerHTML=h;}function filt(c,b){document.querySelectorAll(".tab").forEach(function(e){e.classList.remove("on")});b.classList.add("on");render(c);}function pick(v){document.getElementById("sv").value=v;document.getElementById("sv").scrollIntoView({behavior:"smooth"});}render("all");<\/script></body></html>'
+          },
+          restaurant: {
+            title: "Mẫu 2: Nhà Hàng Bếp Việt — Menu QR & Đặt Bàn",
+            price: "1.500.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#fbf6f0;color:#3b2012;line-height:1.5}header{background:linear-gradient(135deg,#2a120a,#6e2c14);color:#fff8ef;padding:32px 18px;text-align:center}header h1{font-size:1.9rem;margin-bottom:5px}.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.tab{padding:8px 16px;border-radius:99px;border:1.5px solid #d7b296;background:#fff;color:#5c2814;font-weight:700;cursor:pointer}.tab.on{background:#6e2c14;color:#fff;border-color:#6e2c14}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:#fff;border:1px solid #ead4c0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 14px rgba(110,44,20,.08)}.item .ic{font-size:28px}.item h3{font-size:1rem}.item p{font-size:.82rem;color:#7c523c;flex:1}.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.price{font-weight:800;color:#c2410c}.add{background:#6e2c14;color:#fff;border:none;border-radius:99px;padding:6px 13px;font-weight:700;cursor:pointer;font-size:.8rem}.order-bar{position:sticky;bottom:10px;margin-top:22px;background:#2a120a;color:#fff;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 12px 26px rgba(0,0,0,.3)}.order-bar button{background:#f59e0b;color:#1c1008;border:none;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer}.book{margin-top:26px;background:#fff;border:1.5px dashed #c89670;border-radius:16px;padding:18px}.book h2{font-size:1.22rem;margin-bottom:10px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.fgrid input,.fgrid select{padding:10px;border:1px solid #d7b296;border-radius:10px;font:inherit}#bok{margin-top:10px;color:#15803d;font-weight:700}</style></head><body><header><h1>🍽️ Nhà Hàng Bếp Việt</h1><p>Menu QR gọi món tại bàn · Nhận đặt tiệc sinh nhật &amp; phòng VIP riêng tư</p></header><div class="wrap"><div class="tabs"><button class="tab on" onclick="filt(\'all\',this)">Tất cả món</button><button class="tab" onclick="filt(\'mon\',this)">🍗 Món chính</button><button class="tab" onclick="filt(\'lau\',this)">🍲 Lẩu đặc sản</button><button class="tab" onclick="filt(\'uong\',this)">🍹 Đồ uống</button></div><div class="grid" id="list"></div><div class="order-bar"><div>Bàn đang chọn: <b id="cnt">0 món</b> · Tạm tính: <b id="tot" style="color:#fbbf24">0₫</b></div><button onclick="sendOrder()">🛎️ Gửi Order Xuống Bếp</button></div><div class="book"><h2>📅 Đặt Bàn / Phòng VIP Trước</h2><form class="fgrid" onsubmit="event.preventDefault();document.getElementById(\'bok\').textContent=\'✅ Đã giữ bàn thành công! Quản lý nhà hàng sẽ gọi xác nhận trong 5 phút.\'"><input required placeholder="Tên người đặt"><input required placeholder="Số điện thoại"><select><option>Bàn 4 khách</option><option>Bàn gia đình 8 khách</option><option>Phòng VIP 12 – 20 khách</option></select><input type="time" value="19:00"><button type="submit" style="background:#6e2c14;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;padding:10px">Đặt bàn ngay</button></form><div id="bok"></div></div></div><script>var M=[{c:"mon",ic:"🍗",n:"Gà Ta Nướng Mắc Khén",d:"Gà đồi da giòn thơm lá chanh, kèm xôi nếp nương.",p:245000},{c:"mon",ic:"🦐",n:"Tôm Sú Sốt Trứng Muối",d:"Tôm sú tươi loại 1, sốt trứng muối béo ngậy.",p:280000},{c:"lau",ic:"🍲",n:"Lẩu Riêu Cua Bắp Bò",d:"Nồi lớn cho 4 người: riêu cua đồng, bắp bò hoa, sườn sụn.",p:360000},{c:"lau",ic:"🐟",n:"Lẩu Cá Tầm Măng Chua",d:"Cá tầm Sa Pa tươi sống, nước dùng chua thanh.",p:420000},{c:"uong",ic:"🍹",n:"Trà Sâm Dứa Hạt Chia",d:"Thanh mát giải nhiệt, bình lớn cho cả bàn.",p:65000},{c:"uong",ic:"🍺",n:"Tháp Bia Tươi Thủ Công",d:"Tháp 2.5L ướp lạnh sâu tại bàn.",p:195000}];var cart=[];function render(c){var h="";M.forEach(function(m,i){if(c!=="all"&&m.c!==c)return;h+=\'<div class="item"><div class="ic">\'+m.ic+\'</div><h3>\'+m.n+\'</h3><p>\'+m.d+\'</p><div class="row"><span class="price">\'+m.p.toLocaleString("vi-VN")+\'₫</span><button class="add" onclick="add(\'+i+\')">+ Gọi món</button></div></div>\';});document.getElementById("list").innerHTML=h;}function filt(c,b){document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on")});b.classList.add("on");render(c);}function add(i){cart.push(M[i]);var s=cart.reduce(function(a,b){return a+b.p},0);document.getElementById("cnt").textContent=cart.length+" món";document.getElementById("tot").textContent=s.toLocaleString("vi-VN")+"₫";}function sendOrder(){if(!cart.length)return alert("Bấm «+ Gọi món» để thử nhé!");alert("✅ Đã gửi đơn gồm "+cart.length+" món thẳng xuống máy in bếp!");}render("all");<\/script></body></html>'
+          },
+          pharmacy: {
+            title: "Mẫu 3: Nhà Thuốc An Tâm GPP — Tra Cứu & Tư Vấn Toa",
+            price: "2.200.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f0f9ff;color:#0c4a6e;line-height:1.5}header{background:linear-gradient(135deg,#075985,#0284c7);color:#fff;padding:28px 18px;text-align:center}header h1{font-size:1.8rem;margin-bottom:5px}.wrap{max-width:940px;margin:0 auto;padding:20px 16px 40px}.sbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.sbar input{flex:1;min-width:200px;padding:11px 14px;border-radius:99px;border:1.5px solid #7dd3fc;font:inherit}.cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.cat{padding:6px 14px;border-radius:99px;border:1px solid #bae6fd;background:#fff;color:#0369a1;font-weight:700;font-size:.84rem;cursor:pointer}.cat.on{background:#0284c7;color:#fff;border-color:#0284c7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin-bottom:24px}.card{background:#fff;border:1px solid #cfe9fb;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px;box-shadow:0 5px 14px rgba(2,132,199,.08)}.badge{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px;width:fit-content}.otc{background:#dcfce7;color:#166534}.rx{background:#fee2e2;color:#991b1b}.card h3{font-size:.96rem}.card p{font-size:.8rem;color:#475569;flex:1}.pr{font-weight:900;color:#0284c7;font-size:1.05rem}.btn{margin-top:6px;padding:8px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-weight:700;cursor:pointer}.rxbox{background:#fff;border:2px solid #38bdf8;border-radius:16px;padding:18px;box-shadow:0 8px 20px rgba(2,132,199,.1)}.rxbox h2{font-size:1.2rem;margin-bottom:8px;color:#0369a1}.rxform{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.rxform input,.rxform textarea{padding:10px;border:1px solid #bae6fd;border-radius:10px;font:inherit}.rxform textarea{grid-column:1/-1;min-height:68px}.bar{position:sticky;bottom:10px;margin-top:16px;background:#0c4a6e;color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}</style></head><body><header><h1>💊 Nhà Thuốc An Tâm — Chuẩn GPP</h1><p>100% Thuốc chính hãng có hóa đơn · Dược sĩ Đại học tư vấn · Giao hỏa tốc 2 giờ</p></header><div class="wrap"><div class="sbar"><input id="q" placeholder="🔍 Nhập tên thuốc hoặc triệu chứng (ví dụ: ho, vitamin, đau dạ dày...)" oninput="render()"></div><div class="cats"><button class="cat on" onclick="setC(\'all\',this)">Tất cả</button><button class="cat" onclick="setC(\'cam\',this)">🤧 Cảm cúm · Ho</button><button class="cat" onclick="setC(\'tieuhoa\',this)">🩺 Tiêu hóa</button><button class="cat" onclick="setC(\'vit\',this)">🍊 Vitamin · Tăng đề kháng</button></div><div class="grid" id="grid"></div><div class="rxbox"><h2>📋 Gửi Đơn Thuốc / Triệu Chứng Để Dược Sĩ Báo Giá</h2><form class="rxform" onsubmit="event.preventDefault();document.getElementById(\'rxok\').textContent=\'✅ Đã gửi yêu cầu tới Dược sĩ trực quầy! Nhà thuốc sẽ gọi tư vấn đúng liều trong 5 phút.\'"><input required placeholder="Họ tên của bạn"><input required placeholder="Số điện thoại / Zalo"><textarea required placeholder="Nhập tên thuốc trên đơn hoặc mô tả triệu chứng (ví dụ: bé 5 tuổi ho có đờm 2 ngày)..."></textarea><button type="submit" class="btn" style="grid-column:1/-1;padding:11px;font-size:.96rem">👩‍⚕️ Gửi Dược Sĩ Tư Vấn Miễn Phí</button></form><div id="rxok" style="margin-top:10px;color:#15803d;font-weight:700"></div></div><div class="bar"><div>Giỏ thuốc: <b id="cc">0 sản phẩm</b> · Tạm tính: <b id="ct" style="color:#7dd3fc">0₫</b></div><button onclick="if(!cart.length)return alert(\'Bạn chọn sản phẩm trước nhé!\');alert(\'✅ Đã tạo đơn giao nhanh 2h! Dược sĩ sẽ gọi xác nhận liều dùng trước khi giao.\')" style="background:#38bdf8;color:#082f49;border:none;border-radius:99px;padding:9px 16px;font-weight:800;cursor:pointer">🚚 Đặt Giao Nhanh 2 Giờ</button></div></div><script>var D=[{c:"cam",rx:false,n:"Siro Ho Thảo Dược Prospan 100ml",d:"Giảm ho, long đờm dịu nhẹ cho cả trẻ em và người lớn.",p:82000},{c:"cam",rx:false,n:"Viên Sủi Hạ Sốt Efferalgan 500mg",d:"Giảm đau, hạ sốt nhanh dạng sủi hương cam dễ uống.",p:48000},{c:"tieuhoa",rx:false,n:"Men Vi Sinh Enterogermina (Hộp 20 ống)",d:"Bổ sung lợi khuẩn đường ruột, cân bằng hệ tiêu hóa.",p:165000},{c:"tieuhoa",rx:true,n:"Hỗn Dịch Giảm Đau Dạ Dày Gaviscon",d:"Tạo lớp màng bảo vệ niêm mạc dạ dày, giảm trào ngược.",p:142000},{c:"vit",rx:false,n:"Vitamin C + Kẽm Tăng Đề Kháng",d:"Hộp 30 viên hỗ trợ miễn dịch hằng ngày.",p:125000},{c:"vit",rx:false,n:"Dầu Cá Omega-3 Nguyên Chất",d:"Tốt cho mắt, tim mạch và trí não (Hộp 60 viên).",p:290000}];var cat="all",cart=[];function setC(c,b){cat=c;document.querySelectorAll(".cat").forEach(function(e){e.classList.remove("on")});b.classList.add("on");render();}function render(){var q=(document.getElementById("q").value||"").toLowerCase(),h="";D.forEach(function(x,i){if(cat!=="all"&&x.c!==cat)return;if(q&&(x.n+" "+x.d).toLowerCase().indexOf(q)===-1)return;h+=\'<div class="card"><span class="badge \'+(x.rx?"rx":"otc")+\'">\'+(x.rx?"Cần dược sĩ tư vấn":"Không kê đơn (OTC)")+\'</span><h3>\'+x.n+\'</h3><p>\'+x.d+\'</p><div class="pr">\'+x.p.toLocaleString("vi-VN")+\'₫</div><button class="btn" onclick="add(\'+i+\')">+ Thêm vào giỏ</button></div>\';});document.getElementById("grid").innerHTML=h||"<p>Không tìm thấy thuốc phù hợp.</p>";}function add(i){cart.push(D[i]);var s=cart.reduce(function(a,b){return a+b.p},0);document.getElementById("cc").textContent=cart.length+" sản phẩm";document.getElementById("ct").textContent=s.toLocaleString("vi-VN")+"₫";}render();<\/script></body></html>'
+          },
+          erp: {
+            title: "Mẫu 4: BizFlow — Web Quản Lý Kinh Doanh (POS · Kho · Doanh Thu)",
+            price: "5.000.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#0b1220;color:#e2e8f0;line-height:1.5}nav{background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.brand{font-weight:900;color:#38bdf8}.ntabs{display:flex;gap:6px}.ntab{background:#1e293b;color:#cbd5e1;border:none;border-radius:8px;padding:7px 13px;font-weight:700;cursor:pointer;font-size:.82rem}.ntab.on{background:#38bdf8;color:#082f49}.wrap{max-width:980px;margin:0 auto;padding:18px 14px 36px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}.kpi{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px}.kpi span{font-size:.78rem;color:#94a3b8}.kpi b{display:block;font-size:1.45rem;margin-top:2px;color:#38bdf8}.kpi.green b{color:#4ade80}.kpi.warn b{color:#fbbf24}.pane{display:none}.pane.on{display:block}.box{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-bottom:16px}.box h2{font-size:1.05rem;margin-bottom:12px;color:#fff}table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:9px 8px;border-bottom:1px solid #1e293b;text-align:left}th{color:#94a3b8;font-size:.78rem;text-transform:uppercase}.low{background:rgba(239,68,68,.2);color:#fca5a5;padding:2px 8px;border-radius:99px;font-size:.74rem;font-weight:700}.ok{background:rgba(74,222,128,.16);color:#86efac;padding:2px 8px;border-radius:99px;font-size:.74rem;font-weight:700}.btn{background:#38bdf8;color:#082f49;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:.8rem}.btn.g{background:#4ade80;color:#052e16}.pos-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}@media(max-width:720px){.pos-grid{grid-template-columns:1fr}}.add-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.add-row input{flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff;font:inherit}</style></head><body><nav><div class="brand">📊 BIZFLOW QUẢN LÝ KINH DOANH</div><div class="ntabs"><button class="ntab on" onclick="sw(\'pos\',this)">🧾 Bán hàng POS</button><button class="ntab" onclick="sw(\'kho\',this)">📦 Quản lý kho</button><button class="ntab" onclick="sw(\'log\',this)">📈 Lịch sử đơn</button></div></nav><div class="wrap"><div class="kpis"><div class="kpi"><span>Doanh thu hôm nay</span><b id="k-rev">18.450.000₫</b></div><div class="kpi green"><span>Số hóa đơn đã xuất</span><b id="k-ord">46 đơn</b></div><div class="kpi warn"><span>Sản phẩm sắp hết kho</span><b id="k-low">1 mã</b></div></div><div class="pane on" id="p-pos"><div class="pos-grid"><div class="box"><h2>🛒 Chọn hàng bán nhanh (tự trừ tồn kho)</h2><table><thead><tr><th>Sản phẩm</th><th>Giá bán</th><th>Tồn</th><th></th></tr></thead><tbody id="pos-list"></tbody></table></div><div class="box"><h2>🧾 Hóa đơn đang tạo</h2><div id="bill-items" style="min-height:110px;font-size:.86rem;color:#cbd5e1">Bấm «+ Bán» bên trái để thêm vào hóa đơn...</div><div style="border-top:1px dashed #334155;margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem"><span>Tổng thanh toán:</span><span id="bill-tot" style="color:#4ade80">0₫</span></div><button class="btn g" style="width:100%;margin-top:12px;padding:11px;font-size:.92rem" onclick="payBill()">✅ Thanh Toán &amp; Trừ Kho Ngay</button></div></div></div><div class="pane" id="p-kho"><div class="box"><h2>📦 Nhập hàng nhanh vào kho</h2><div class="add-row"><input id="ni-name" placeholder="Tên sản phẩm mới"><input id="ni-price" type="number" placeholder="Giá bán (VD: 150000)"><input id="ni-qty" type="number" placeholder="Số lượng nhập"><button class="btn" onclick="addStock()">+ Thêm vào kho</button></div><table><thead><tr><th>Mã SP</th><th>Tên hàng</th><th>Giá bán</th><th>Tồn kho</th><th>Trạng thái</th><th>Nhập thêm</th></tr></thead><tbody id="kho-list"></tbody></table></div></div><div class="pane" id="p-log"><div class="box"><h2>📈 Hóa đơn vừa xuất gần đây</h2><table><thead><tr><th>Thời gian</th><th>Chi tiết</th><th>Tổng tiền</th></tr></thead><tbody id="log-list"><tr><td>14:25</td><td>Serum Phục Hồi ×2</td><td style="color:#4ade80;font-weight:700">980.000₫</td></tr><tr><td>13:10</td><td>Combo Chăm Sóc Da ×1</td><td style="color:#4ade80;font-weight:700">1.250.000₫</td></tr></tbody></table></div></div></div><script>var rev=18450000,ords=46;var INV=[{id:"SP01",n:"Serum Phục Hồi B5",p:490000,q:14},{id:"SP02",n:"Kem Chống Nắng SPF50",p:320000,q:4},{id:"SP03",n:"Sữa Rửa Mặt Dịu Nhẹ",p:210000,q:22},{id:"SP04",n:"Combo Dưỡng Da 3 Món",p:1250000,q:8}];var bill=[];function sw(id,b){document.querySelectorAll(".ntab").forEach(function(e){e.classList.remove("on")});b.classList.add("on");document.querySelectorAll(".pane").forEach(function(p){p.classList.remove("on")});document.getElementById("p-"+id).classList.add("on");}function draw(){document.getElementById("k-rev").textContent=rev.toLocaleString("vi-VN")+"₫";document.getElementById("k-ord").textContent=ords+" đơn";var low=INV.filter(function(x){return x.q<=5}).length;document.getElementById("k-low").textContent=low+" mã";var ph="",kh="";INV.forEach(function(x,i){ph+=\'<tr><td>\'+x.n+\'</td><td>\'+x.p.toLocaleString("vi-VN")+\'₫</td><td>\'+x.q+\'</td><td><button class="btn" onclick="addBill(\'+i+\')">+ Bán</button></td></tr>\';kh+=\'<tr><td>\'+x.id+\'</td><td>\'+x.n+\'</td><td>\'+x.p.toLocaleString("vi-VN")+\'₫</td><td><b>\'+x.q+\'</b></td><td><span class="\'+(x.q<=5?"low":"ok")+\'">\'+(x.q<=5?"Sắp hết":"Ổn định")+\'</span></td><td><button class="btn" onclick="restock(\'+i+\')">+10</button></td></tr>\';});document.getElementById("pos-list").innerHTML=ph;document.getElementById("kho-list").innerHTML=kh;var s=0,bh="";bill.forEach(function(b){s+=b.p;bh+=\'<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1e293b"><span>\'+b.n+\'</span><b>\'+b.p.toLocaleString("vi-VN")+\'₫</b></div>\';});document.getElementById("bill-items").innerHTML=bh||"Bấm «+ Bán» bên trái để thêm vào hóa đơn...";document.getElementById("bill-tot").textContent=s.toLocaleString("vi-VN")+"₫";}function addBill(i){if(INV[i].q<=0)return alert("Sản phẩm đã hết tồn kho!");INV[i].q--;bill.push(INV[i]);draw();}function restock(i){INV[i].q+=10;draw();}function addStock(){var n=document.getElementById("ni-name").value.trim(),p=+document.getElementById("ni-price").value,q=+document.getElementById("ni-qty").value;if(!n||!p||!q)return alert("Nhập đủ tên, giá và số lượng nhé!");INV.push({id:"SP0"+(INV.length+1),n:n,p:p,q:q});document.getElementById("ni-name").value="";document.getElementById("ni-price").value="";document.getElementById("ni-qty").value="";draw();}function payBill(){if(!bill.length)return alert("Chưa có hàng trong hóa đơn!");var s=bill.reduce(function(a,b){return a+b.p},0);rev+=s;ords++;var now=new Date().toTimeString().slice(0,5);var tr="<tr><td>"+now+"</td><td>"+bill.length+" sản phẩm bán lẻ</td><td style=\'color:#4ade80;font-weight:700\'>"+s.toLocaleString("vi-VN")+"₫</td></tr>";document.getElementById("log-list").innerHTML=tr+document.getElementById("log-list").innerHTML;bill=[];draw();alert("✅ Đã thanh toán "+s.toLocaleString("vi-VN")+"₫, cập nhật doanh thu & trừ kho tự động!");}draw();<\/script></body></html>'
+          },
+          shop: {
+            title: "Mẫu 5: Aura Home — Shop Bán Hàng & Mã Giảm Giá",
+            price: "3.000.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#fffaf8;color:#2d1a14;line-height:1.5}nav{background:#fff;border-bottom:1px solid #f2dfd7;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.brand{font-weight:900;font-size:1.1rem;color:#c2410c}.cart-btn{background:#c2410c;color:#fff;border:none;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}.hero{background:linear-gradient(135deg,#ffedd5,#ffe4e6);padding:28px 18px;text-align:center}.hero h1{font-size:1.75rem;color:#9a3412;margin-bottom:4px}.wrap{max-width:920px;margin:0 auto;padding:20px 16px 40px}.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}.cat{padding:7px 15px;border-radius:99px;border:1px solid #fdba74;background:#fff;color:#9a3412;font-weight:700;cursor:pointer}.cat.on{background:#c2410c;color:#fff;border-color:#c2410c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}.card{background:#fff;border:1px solid #f3e1db;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(194,65,12,.07)}.pic{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#fff7ed,#fef2f2)}.info{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}.p{font-weight:800;color:#c2410c;font-size:1.05rem}.buy{margin-top:8px;padding:9px;border:none;border-radius:10px;background:#2d1a14;color:#fff;font-weight:700;cursor:pointer}.buy:hover{background:#c2410c}.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;justify-content:flex-end;z-index:20}.drawer.on{display:flex}.panel{background:#fff;width:350px;max-width:92vw;height:100%;padding:18px;display:flex;flex-direction:column;gap:10px}.c-items{flex:1;overflow:auto;display:grid;gap:8px;align-content:start}.ci{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;padding:10px;border-radius:10px;font-size:.86rem}.vrow{display:flex;gap:6px}.vrow input{flex:1;padding:8px;border:1px solid #fdba74;border-radius:8px;font:inherit}.vrow button{padding:8px 12px;border:none;background:#2d1a14;color:#fff;border-radius:8px;font-weight:700;cursor:pointer}</style></head><body><nav><div class="brand">🛍️ AURA HOME &amp; BEAUTY</div><button class="cart-btn" onclick="toggleCart()">Giỏ hàng (<span id="cc">0</span>)</button></nav><section class="hero"><h1>Freeship Toàn Quốc · Thử Mã Giảm Giá «GIAM10»</h1><p style="font-size:.9rem;color:#7c2d12">Giao hàng 24h nội thành · Kiểm hàng trước khi thanh toán</p></section><div class="wrap"><div class="cats"><button class="cat on" onclick="setCat(\'all\',this)">Tất cả</button><button class="cat" onclick="setCat(\'mypham\',this)">🧴 Mỹ phẩm</button><button class="cat" onclick="setCat(\'giadung\',this)">☕ Gia dụng</button></div><div class="grid" id="grid"></div></div><div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🛍️ Giỏ hàng</h3><button onclick="toggleCart()" style="border:none;background:#f3f4f6;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button></div><div class="c-items" id="c-items"></div><div class="vrow"><input id="vc" placeholder="Nhập mã GIAM10"><button onclick="applyV()">Áp mã</button></div><div id="vmsg" style="font-size:.8rem;color:#15803d;font-weight:700"></div><div style="border-top:1px dashed #e5e7eb;padding-top:10px"><div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px"><span>Tổng thanh toán:</span><span id="c-tot" style="color:#c2410c">0₫</span></div><button onclick="if(!cart.length)return alert(\'Giỏ trống!\');alert(\'✅ Đặt hàng thành công! Đơn đã chuyển về Zalo/Telegram chủ shop.\');cart=[];disc=0;drawCart();toggleCart();" style="width:100%;padding:12px;border:none;border-radius:99px;background:#c2410c;color:#fff;font-weight:800;cursor:pointer">Chốt Đơn Ngay</button></div></div></div><script>var P=[{c:"mypham",ic:"🧴",n:"Serum Phục Hồi B5",p:490000},{c:"mypham",ic:"🫧",n:"Sữa Rửa Mặt Tạo Bọt",p:240000},{c:"mypham",ic:"☀️",n:"Kem Chống Nắng Nâng Tông",p:340000},{c:"giadung",ic:"☕",n:"Máy Pha Cà Phê Mini",p:1490000},{c:"giadung",ic:"🕯️",n:"Nến Thơm Tinh Dầu Gỗ",p:290000},{c:"giadung",ic:"🫖",n:"Ấm Đun Siêu Tốc Cổ Ngỗng",p:680000}];var cart=[],disc=0;function render(cat){var h="";P.forEach(function(x,i){if(cat!=="all"&&x.c!==cat)return;h+=\'<div class="card"><div class="pic">\'+x.ic+\'</div><div class="info"><h3>\'+x.n+\'</h3><div class="p">\'+x.p.toLocaleString("vi-VN")+\'₫</div><button class="buy" onclick="add(\'+i+\')">+ Thêm vào giỏ</button></div></div>\';});document.getElementById("grid").innerHTML=h;}function setCat(c,b){document.querySelectorAll(".cat").forEach(function(e){e.classList.remove("on")});b.classList.add("on");render(c);}function add(i){cart.push(P[i]);drawCart();}function applyV(){if(document.getElementById("vc").value.trim().toUpperCase()==="GIAM10"){disc=0.1;document.getElementById("vmsg").textContent="✔ Đã áp mã GIAM10 — Giảm 10%!";drawCart();}else{document.getElementById("vmsg").textContent="Mã chưa đúng (thử nhập GIAM10)";}}function drawCart(){document.getElementById("cc").textContent=cart.length;var s=0,h="";cart.forEach(function(x,i){s+=x.p;h+=\'<div class="ci"><span>\'+x.ic+" "+x.n+\'<br><b>\'+x.p.toLocaleString("vi-VN")+\'₫</b></span><button style="border:none;background:none;color:#c2410c;font-weight:800;cursor:pointer" onclick="cart.splice(\'+i+\',1);drawCart()">Xóa</button></div>\';});var fin=Math.round(s*(1-disc));document.getElementById("c-items").innerHTML=h||\'<p style="color:#9ca3af;text-align:center;padding:24px 0">Chưa có sản phẩm nào</p>\';document.getElementById("c-tot").textContent=fin.toLocaleString("vi-VN")+"₫";}function toggleCart(){document.getElementById("drawer").classList.toggle("on");}render("all");drawCart();<\/script></body></html>'
+          },
+          company: {
+            title: "Mẫu 6: Nam Việt Tech — Landing Page Doanh Nghiệp (500k)",
+            price: "500.000₫",
+            html: '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.55}header{background:linear-gradient(135deg,#172554,#1e40af);color:#fff;padding:38px 18px;text-align:center}header h1{font-size:1.9rem;margin-bottom:8px}header p{max-width:600px;margin:0 auto 16px;opacity:.92}.wrap{max-width:880px;margin:0 auto;padding:24px 16px 40px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}.st{background:#fff;border:1px solid #dbeafe;border-radius:14px;padding:14px;text-align:center}.st b{display:block;font-size:1.5rem;color:#1d4ed8}.st span{font-size:.82rem;color:#475569}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:24px}.sv{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}.sv h3{color:#1e3a8a;font-size:1.02rem;margin-bottom:5px}.sv p{font-size:.86rem;color:#475569}.formbox{background:#fff;border:2px solid #93c5fd;border-radius:16px;padding:20px}.formbox h2{font-size:1.25rem;color:#1e3a8a;margin-bottom:10px}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.f input{padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}.f button{grid-column:1/-1;padding:12px;border:none;border-radius:99px;background:#1d4ed8;color:#fff;font-weight:800;font-size:.96rem;cursor:pointer}</style></head><body><header><h1>🏢 CÔNG TY CƠ ĐIỆN &amp; NỘI THẤT NAM VIỆT</h1><p>Thi công trọn gói văn phòng, showroom, nhà xưởng tại TP.HCM &amp; các tỉnh lân cận — Bảo hành công trình 24 tháng</p></header><div class="wrap"><div class="stats"><div class="st"><b>10+ Năm</b><span>Kinh nghiệm thi công</span></div><div class="st"><b>350+</b><span>Dự án hoàn thiện</span></div><div class="st"><b>100%</b><span>Đúng tiến độ cam kết</span></div></div><div class="grid"><div class="sv"><h3>🏗️ Thi Công Văn Phòng &amp; Cửa Hàng</h3><p>Khảo sát tận nơi miễn phí, dựng bản vẽ 3D rõ ràng và báo giá từng hạng mục.</p></div><div class="sv"><h3>❄️ Hệ Thống Điện Lạnh &amp; PCCC</h3><p>Lắp đặt tiêu chuẩn an toàn, bảo trì định kỳ cho doanh nghiệp và nhà hàng.</p></div><div class="sv"><h3>🛠️ Sửa Chữa &amp; Cải Tạo Nhanh</h3><p>Đội thợ chuyên nghiệp thi công ngoài giờ, không gián đoạn kinh doanh.</p></div></div><div class="formbox"><h2>📩 Đăng Ký Khảo Sát &amp; Nhận Báo Giá Miễn Phí</h2><form class="f" onsubmit="event.preventDefault();document.getElementById(\'ok\').textContent=\'✅ Đã tiếp nhận yêu cầu! Kỹ sư Nam Việt sẽ liên hệ khảo sát trong 30 phút.\'"><input required placeholder="Họ tên / Tên công ty"><input required placeholder="Số điện thoại liên hệ"><input placeholder="Nhu cầu (VD: Cải tạo showroom 80m²)"><button type="submit">Gửi Yêu Cầu Báo Giá Ngay</button></form><div id="ok" style="margin-top:10px;color:#15803d;font-weight:700"></div></div></div></body></html>'
+          }
+        };
+
+        var overlay = document.getElementById("preview-overlay");
+        var pvFrame = document.getElementById("pv-frame");
+        var pvTitle = document.getElementById("pv-title");
+        var pvPrice = document.getElementById("pv-price");
+        var pvOrder = document.getElementById("pv-order");
+        var activeDemoKey = null;
+
+        function openDemo(key) {
+          var d = DEMOS[key];
+          if (!d) return;
+          activeDemoKey = key;
+          pvTitle.textContent = d.title;
+          pvPrice.textContent = d.price;
+          pvFrame.srcdoc = d.html;
+          pvFrame.className = "preview-frame";
+          document.querySelectorAll(".vp-btn").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-vp") === "desktop");
+          });
+          overlay.classList.add("show");
+          document.body.style.overflow = "hidden";
+        }
+        function closeDemo() {
+          overlay.classList.remove("show");
+          document.body.style.overflow = "";
+          pvFrame.srcdoc = "";
+        }
+        document.querySelectorAll(".open-demo").forEach(function (el) {
+          el.addEventListener("click", function () { openDemo(el.getAttribute("data-demo")); });
+        });
+        document.getElementById("pv-close").addEventListener("click", closeDemo);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) closeDemo(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDemo(); });
+        pvOrder.addEventListener("click", function () {
+          var d = DEMOS[activeDemoKey];
+          if (!d) return;
+          copyAndOpenTelegram("Chào Ánh, mình vừa xem thử " + d.title + " (" + d.price + ") trên khamphaai.com và muốn đặt làm mẫu tương tự cho cơ sở của mình!");
+        });
+        document.querySelectorAll(".vp-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var vp = btn.getAttribute("data-vp");
+            document.querySelectorAll(".vp-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+            pvFrame.className = "preview-frame" + (vp === "tablet" ? " vp-tablet" : (vp === "mobile" ? " vp-mobile" : ""));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Chính Sách Riêng Tư (Privacy Policy) · Skill AI Miễn Phí — khamphaai.com</title>
+    <meta name="description" content="Chính sách riêng tư cho cổng đăng nhập Google OAuth và xác minh đăng ký YouTube tại khamphaai.com." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Poppins', system-ui, sans-serif;
+        background: #fff8f0;
+        color: #5c3a21;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.65;
+      }
+      header.site {
+        background: linear-gradient(180deg, #f6ddba, #f2d3a8);
+        padding: 0.9rem 1rem;
+        box-shadow: 0 6px 18px rgba(217,72,15,0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.35rem;
+        color: #d9480f;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .logo svg { width: 32px; height: 32px; }
+      .nav-links { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+      .nav-links a {
+        color: #7a3c10;
+        background: #fff6e8;
+        border: 1.5px solid #eec493;
+        border-radius: 999px;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .nav-links a.active, .nav-links a:hover {
+        background: #d9480f;
+        border-color: #c1440e;
+        color: #fff;
+      }
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 840px;
+        margin: 2.2rem auto;
+        padding: 0 1rem 3rem;
+      }
+      .doc-card {
+        background: #fff6e8;
+        border: 1.5px solid #ecd9b8;
+        border-radius: 18px;
+        box-shadow: 0 10px 24px rgba(217,72,15,0.14);
+        padding: 2rem 1.8rem;
+      }
+      @media (max-width: 560px) { .doc-card { padding: 1.4rem 1.15rem; } }
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: #c1440e;
+        line-height: 1.2;
+        margin-bottom: 0.4rem;
+      }
+      .meta {
+        font-size: 0.86rem;
+        color: #a0764a;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1.5px dashed #e2c297;
+      }
+      .highlight {
+        background: #effaf2;
+        border: 1.5px solid #9ad9ad;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        color: #1f5c32;
+        font-size: 0.93rem;
+        margin-bottom: 1.5rem;
+      }
+      h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.32rem;
+        color: #c1440e;
+        margin: 1.6rem 0 0.55rem;
+      }
+      p { margin-bottom: 0.85rem; font-size: 0.96rem; color: #5c3a21; }
+      ul { margin: 0 0 1rem 1.35rem; display: grid; gap: 0.45rem; font-size: 0.95rem; }
+      code {
+        background: #f7e6ce;
+        color: #b53808;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.88em;
+        word-break: break-all;
+      }
+      a { color: #d9480f; font-weight: 600; }
+      .en-box {
+        margin-top: 2rem;
+        padding-top: 1.4rem;
+        border-top: 1.5px dashed #d9932c;
+        font-size: 0.9rem;
+        color: #6b4b18;
+      }
+      footer.site {
+        text-align: center;
+        color: #a0764a;
+        font-size: 0.86rem;
+        padding: 1.5rem 1rem 2rem;
+        border-top: 1px dashed #ecd9b8;
+      }
+      footer.site .links { display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+      footer.site a { text-decoration: none; }
+      footer.site a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="nav-inner">
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" stroke="#d9480f" stroke-width="2" fill="#fff0dc"/>
+            <circle cx="22" cy="26" r="6" fill="#d9480f"/>
+            <circle cx="42" cy="26" r="6" fill="#d9480f"/>
+            <rect x="18" y="36" width="28" height="16" rx="2" fill="#d9480f"/>
+            <rect x="22" y="40" width="6" height="6" fill="#fff0dc"/>
+            <rect x="36" y="40" width="6" height="6" fill="#fff0dc"/>
+          </svg>
+          Skill AI Miễn Phí
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng">
+          <a href="index.html">🏠 Trang chủ</a>
+          <a href="lam-web.html">🌐 Xây dựng Web</a>
+          <a href="privacy.html" class="active">🔒 Chính sách riêng tư</a>
+          <a href="terms.html">📜 Điều khoản</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article class="doc-card">
+        <h1>Chính Sách Riêng Tư (Privacy Policy)</h1>
+        <div class="meta">Áp dụng cho website <strong>khamphaai.com</strong> (Skill AI Miễn Phí) · Cập nhật lần cuối: Tháng 12/2026</div>
+
+        <div class="highlight">
+          <strong>Tóm tắt ngắn gọn:</strong> Khi bạn đăng nhập Google để mở khóa thư viện công cụ miễn phí trên <strong>khamphaai.com</strong>, chúng tôi <strong>chỉ đọc</strong> danh sách kênh YouTube bạn đã đăng ký (quyền <code>youtube.readonly</code>) để kiểm tra điều kiện mở quà. Chúng tôi <strong>không bao giờ</strong> biết hay lưu mật khẩu Google, <strong>không</strong> lưu trữ/thu thập/bán dữ liệu cá nhân, và phiên mở quà tự động hết hạn sau <strong>30 phút</strong>.
+        </div>
+
+        <h2>1. Mục đích sử dụng đăng nhập Google (Google OAuth)</h2>
+        <p>Trang web <strong>khamphaai.com</strong> cung cấp kho công cụ và tài nguyên AI miễn phí. Để đảm bảo công bằng và chống gian lận khi mở khóa quà tặng, hệ thống yêu cầu xác minh tài khoản của bạn đã đăng ký đủ 3 kênh YouTube chính thức của chủ trang:</p>
+        <ul>
+          <li><strong>Ti Knows All</strong> (<code>@TiKnowsAll</code>)</li>
+          <li><strong>Hồ Sơ Mật Vụ</strong> (<code>@HoSoMatVu07</code>)</li>
+          <li><strong>Oanh Tin Tức</strong> (<code>@OanhTinTuc</code>)</li>
+        </ul>
+
+        <h2>2. Phạm vi quyền truy cập (API Scope)</h2>
+        <p>Hệ thống chỉ yêu cầu duy nhất 1 quyền chỉ đọc từ Google YouTube Data API v3:</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/youtube.readonly</code> — Chỉ dùng để kiểm tra trạng thái đăng ký của tài khoản đối với 3 kênh nêu trên và hiển thị tên kênh hiện tại trên trình duyệt của chính bạn.</li>
+        </ul>
+        <p>Chúng tôi <strong>tuyệt đối không</strong> yêu cầu quyền đăng video, bình luận, tự ý đăng ký/hủy đăng ký kênh, đọc Gmail, đọc Google Drive hay chỉnh sửa bất kỳ thông tin nào trong tài khoản Google của bạn.</p>
+
+        <h2>3. Không lưu mật khẩu &amp; Không thu thập, không bán dữ liệu cá nhân</h2>
+        <ul>
+          <li><strong>Không truy cập mật khẩu:</strong> Quá trình đăng nhập diễn ra trực tiếp trên màn hình bảo mật chính thức của Google (Google Identity Services). <strong>khamphaai.com</strong> không bao giờ nhìn thấy hoặc lưu trữ mật khẩu Google của bạn.</li>
+          <li><strong>Không lưu cơ sở dữ liệu người dùng:</strong> Mã truy cập tạm thời (OAuth access token) chỉ được chuyển qua kết nối mã hóa HTTPS tới Cloudflare Worker để kiểm tra YouTube API tức thì trong bộ nhớ, sau đó không ghi vào bất kỳ cơ sở dữ liệu, tệp nhật ký hay hệ thống bên thứ ba nào.</li>
+          <li><strong>Không bán hay chia sẻ dữ liệu:</strong> Chúng tôi không thu thập, không chia sẻ, không chuyển nhượng và không bán bất kỳ dữ liệu cá nhân nào của người dùng cho bên thứ ba hoặc mục đích quảng cáo.</li>
+        </ul>
+
+        <h2>4. Thời hạn phiên mở quà &amp; Quyền thu hồi</h2>
+        <ul>
+          <li><strong>Phiên hết hạn sau 30 phút:</strong> Sau khi xác minh thành công, hệ thống cấp một mã phiên tạm thời (<code>sessionToken</code>) lưu trong <code>sessionStorage</code> của trình duyệt để bạn tiện tải nhiều công cụ mà không phải đăng nhập lại liên tục. Phiên này tự động hết hạn sau <strong>30 phút</strong> hoặc ngay khi bạn đóng tab trình duyệt / bấm nút «Đổi tài khoản Google».</li>
+          <li><strong>Thu hồi quyền bất cứ lúc nào:</strong> Bạn có thể gỡ quyền truy cập của <strong>Skill AI Miễn Phí</strong> khỏi tài khoản Google của mình bất kỳ lúc nào tại <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+        </ul>
+
+        <h2>5. Tuân thủ Chính sách Dữ liệu Người dùng của Google API</h2>
+        <p>Việc <strong>khamphaai.com</strong> sử dụng và truyền tải thông tin nhận được từ các API của Google tuân thủ nghiêm ngặt <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, bao gồm các yêu cầu về Giới hạn Sử dụng (Limited Use requirements).</p>
+
+        <h2>6. Thông tin liên hệ</h2>
+        <p>Nếu bạn có bất kỳ thắc mắc hoặc yêu cầu nào liên quan đến quyền riêng tư, vui lòng liên hệ trực tiếp chủ quản website <strong>khamphaai.com</strong>:</p>
+        <ul>
+          <li>Telegram: <a href="https://t.me/Anhbin1" target="_blank" rel="noopener">@Anhbin1</a></li>
+          <li>Facebook: <a href="https://facebook.com/bin197" target="_blank" rel="noopener">facebook.com/bin197</a></li>
+          <li>Website: <a href="https://khamphaai.com">https://khamphaai.com</a></li>
+        </ul>
+
+        <section class="en-box" lang="en" aria-label="English Privacy Policy Summary">
+          <h2>English Summary (Google OAuth Compliance)</h2>
+          <p><strong>Skill AI Miễn Phí (https://khamphaai.com)</strong> requests only the read-only YouTube scope <code>https://www.googleapis.com/auth/youtube.readonly</code> strictly to verify whether the signed-in user is subscribed to our three YouTube channels (<code>@TiKnowsAll</code>, <code>@HoSoMatVu07</code>, <code>@OanhTinTuc</code>) before unlocking free open-source tool links.</p>
+          <p>We never see or store Google passwords, never modify any user account data, and never store, collect, share, or sell Google user data. Verification runs in memory via HTTPS; the temporary unlock session token stored in browser <code>sessionStorage</code> expires automatically after 30 minutes. Users can revoke access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. Our use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site">
+      <div class="links">
+        <a href="index.html">Trang chủ</a>
+        <a href="lam-web.html">Xây dựng Web</a>
+        <a href="privacy.html">Chính sách riêng tư</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+      </div>
+      <p>© 2026 Skill AI Miễn Phí · khamphaai.com 🏮</p>
+    </footer>
+  </body>
+</html>
